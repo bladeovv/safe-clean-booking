@@ -169,21 +169,44 @@ document.querySelectorAll(".service-card [data-service]").forEach((button) => {
   button.addEventListener("click", () => startOnlineBooking({ serviceKey: button.dataset.service }));
 });
 
-/* Портфолио. Для каждой карточки меняются путь файла, описание фото и активное состояние кнопок. */
-document.querySelectorAll(".case-media").forEach((card) => {
-  const image = card.querySelector("img");
-  const controls = card.querySelectorAll("[data-photo]");
+/* Мышь показывает результат на время наведения. Касание и клавиатура переключают кадр. */
+document.querySelectorAll(".case-card").forEach((card) => {
+  const preview = card.querySelector(".case-preview");
+  const afterImage = preview.querySelector(".case-after");
+  let wantsAfter = false;
+  let decoded = false;
+  let decoding = false;
 
-  controls.forEach((button) => {
-    button.addEventListener("click", () => {
-      const state = button.dataset.photo;
-      image.src = image.dataset[state];
-      image.alt = image.dataset[state + "Alt"];
+  async function showAfter(visible) {
+    wantsAfter = visible;
+    if (!visible || decoded) {
+      preview.setAttribute("aria-pressed", String(visible));
+      return;
+    }
+    if (decoding) return;
 
-      controls.forEach((control) => {
-        control.setAttribute("aria-pressed", String(control === button));
-      });
-    });
+    // Пока браузер готовит кадр «После», оставляем «До» полностью видимым.
+    decoding = true;
+    afterImage.loading = "eager";
+    try {
+      await afterImage.decode();
+      decoded = true;
+      if (wantsAfter) preview.setAttribute("aria-pressed", "true");
+    } catch {
+      wantsAfter = false;
+    } finally {
+      decoding = false;
+    }
+  }
+
+  card.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") showAfter(true);
+  });
+  card.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") showAfter(false);
+  });
+  preview.addEventListener("click", () => {
+    showAfter(!wantsAfter);
   });
 });
 

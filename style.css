@@ -490,55 +490,101 @@ img {
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 .case-card {
+  --case-sage-outline: #8fa78d;
+  --case-motion: 280ms ease-out;
+  --case-position: 50% 50%;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg-card);
   box-shadow: var(--shadow-card);
+  transition: border-color var(--case-motion), box-shadow var(--case-motion);
+}
+
+/* Контур появляется вместе с кадром «После» и помогает найти фото с клавиатуры. */
+.case-card:has(.case-preview:is([aria-pressed="true"], :focus-visible)) {
+  border-color: color-mix(in srgb, var(--case-sage-outline) 58%, var(--border));
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--case-sage-outline) 40%, transparent),
+    0 8px 25px color-mix(in srgb, var(--case-sage-outline) 34%, transparent);
 }
 .case-media { position: relative; }
-.case-media img {
-  aspect-ratio: 1.46;
-  object-fit: cover;
+
+/* Обе версии кадрируем по одной точке, с поправкой на людей и детали у краёв. */
+.case-card[aria-labelledby="case-apartment-title"] { --case-position: 56% 50%; }
+.case-card[aria-labelledby="case-sofa-title"] { --case-position: 54% 50%; }
+.case-card[aria-labelledby="case-renovation-title"] { --case-position: 52% 50%; }
+
+/* Фото и вуаль образуют отдельный стек внутри рамки с фиксированным кадрированием. */
+.case-preview {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
   background: var(--accent-soft);
 }
 
-/* Для обоих кадров прихожей смещаем видимую область к порогу. */
-.case-media-entry img { object-position: 50% 85%; }
+.case-preview:focus-visible { outline-offset: -4px; }
 
-.comparison {
+.case-media img {
+  aspect-ratio: 1.46;
+  object-fit: cover;
+  object-position: var(--case-position);
+}
+
+/* Одна неподвижная вуаль смягчает тон обоих кадров и чуть плотнее у краёв. */
+.case-preview::after {
+  content: "";
   position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    color-mix(in srgb, var(--bg-main) 12%, transparent),
+    color-mix(in srgb, var(--bg-main) 5%, transparent) 40% 65%,
+    color-mix(in srgb, var(--bg-main) 10%, transparent)
+  );
+}
+
+.case-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--case-motion);
+}
+
+.case-preview[aria-pressed="true"] .case-after { opacity: 1; }
+
+.case-state {
+  position: absolute;
+  z-index: 2;
   bottom: .75rem;
   left: .75rem;
-  display: flex;
-  gap: .15rem;
-  padding: .2rem;
+  display: grid;
+  min-width: 4.5rem;
+  place-items: center;
+  padding: .35rem .7rem;
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--bg-card);
-  box-shadow: var(--shadow-floating);
-}
-.comparison button {
-  min-width: 3.25rem;
-  min-height: 2.35rem;
-  padding: .3rem .7rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--clear);
-  color: var(--text-muted);
+  color: var(--accent-hover);
   font-size: .75rem;
   font-weight: 700;
-  transition: background var(--transition), color var(--transition);
 }
-@media (hover: hover) and (pointer: fine) {
-  .comparison button:hover {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
+
+.case-state > span { grid-area: 1 / 1; }
+.case-state > span:last-child,
+.case-preview[aria-pressed="true"] .case-state > span:first-child { visibility: hidden; }
+.case-preview[aria-pressed="true"] .case-state > span:last-child { visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card, .case-after { transition: none; }
 }
-.comparison button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
-}
+
 .case-body {
   display: grid;
   gap: .55rem;
@@ -1902,10 +1948,6 @@ img {
   min-height: 2.75rem;
 }
 
-.customer-site .case-card:focus-within {
-  border-color: var(--border-hover);
-}
-
 .customer-site .faq-list summary {
   transition: color var(--transition);
 }
@@ -1944,7 +1986,7 @@ img {
 }
 
 /* Transform двигает только сам элемент. Состояния radio и checkbox остаются нативными. */
-.customer-site :is(.booking-chips label > span, .calculator-extras label, .area-options label > span, .comparison button) {
+.customer-site :is(.booking-chips label > span, .calculator-extras label, .area-options label > span) {
   transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
 }
 
@@ -1961,8 +2003,7 @@ img {
 .customer-site .button:not(:disabled):active,
 .customer-site .booking-chips label:active input:not(:disabled) + span,
 .customer-site .area-options label:active input:not(:disabled) + span,
-.customer-site .calculator-extras label:active:has(input:not(:disabled)),
-.customer-site .comparison button:not(:disabled):active {
+.customer-site .calculator-extras label:active:has(input:not(:disabled)) {
   transform: scale(.97);
 }
 
@@ -2000,7 +2041,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .customer-site :is(.button, .benefit, .service-card, .booking-chips span, .area-options span, .calculator-extras label, .comparison button) {
+  .customer-site :is(.button, .benefit, .service-card, .booking-chips span, .area-options span, .calculator-extras label) {
     transform: none !important;
   }
 }

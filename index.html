@@ -237,21 +237,17 @@
     <section class="section container" id="portfolio" aria-labelledby="portfolio-title">
       <div class="section-heading heading-row">
         <div><h2 id="portfolio-title" data-reveal="title">До / После</h2>
-        <p data-reveal="copy">Переключите фото, чтобы рассмотреть разницу. Кадры «До» отредактированы для демонстрации.</p></div>
+        <p data-reveal="copy">Наведите курсор или нажмите на фото, чтобы увидеть результат.</p></div>
         <span class="badge badge-neutral">Демонстрационные примеры</span>
       </div>
       <div class="portfolio-grid">
         <article class="case-card" aria-labelledby="case-apartment-title">
           <figure class="case-media">
-            <img id="case-apartment-photo" src="./images/portfolio-bathroom-after.jpg"
-              data-after="./images/portfolio-bathroom-after.jpg"
-              data-before="./images/portfolio-bathroom-before.jpg"
-              data-after-alt="Белая ванна и смеситель после уборки"
-              data-before-alt="Ванна и смеситель со следами воды и мыльного налёта"
-              alt="Белая ванна и смеситель после уборки"
-              width="960" height="640" loading="lazy">
-            <div class="comparison" role="group" aria-label="Фото ванной"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-apartment-photo">До</button>
-            <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-apartment-photo">После</button></div>
+            <button class="case-preview" type="button" aria-label="Показать фото после уборки ванной" aria-pressed="false">
+              <img id="case-apartment-photo" class="case-before" src="./images/gallery-bathroom-before.jpg" alt="" width="2752" height="1536" loading="lazy">
+              <img class="case-after" src="./images/gallery-bathroom-after.jpg" alt="" width="2752" height="1536" loading="lazy">
+              <span class="case-state" aria-hidden="true"><span>До</span><span>После</span></span>
+            </button>
           </figure>
           <div class="case-body">
             <p class="case-meta">Сантехника</p>
@@ -260,16 +256,12 @@
           </div>
         </article>
         <article class="case-card" aria-labelledby="case-sofa-title">
-          <figure class="case-media case-media-entry">
-            <img id="case-sofa-photo" src="./images/portfolio-entry-after.jpg"
-              data-after="./images/portfolio-entry-after.jpg"
-              data-before="./images/portfolio-entry-before.jpg"
-              data-after-alt="Чистый деревянный пол и белая дверь в прихожей"
-              data-before-alt="Пыльные следы обуви на полу прихожей"
-              alt="Чистый деревянный пол и белая дверь в прихожей"
-              width="960" height="640" loading="lazy">
-            <div class="comparison" role="group" aria-label="Фото прихожей"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-sofa-photo">До</button>
-            <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-sofa-photo">После</button></div>
+          <figure class="case-media">
+            <button class="case-preview" type="button" aria-label="Показать фото после уборки прихожей" aria-pressed="false">
+              <img id="case-sofa-photo" class="case-before" src="./images/gallery-entry-before.jpg" alt="" width="2752" height="1536" loading="lazy">
+              <img class="case-after" src="./images/gallery-entry-after.jpg" alt="" width="2752" height="1536" loading="lazy">
+              <span class="case-state" aria-hidden="true"><span>До</span><span>После</span></span>
+            </button>
           </figure>
           <div class="case-body">
             <p class="case-meta">Пол и мебель</p>
@@ -279,20 +271,16 @@
         </article>
         <article class="case-card" aria-labelledby="case-renovation-title">
           <figure class="case-media">
-            <img id="case-renovation-photo" src="./images/portfolio-renovation-after.jpg"
-              data-after="./images/portfolio-renovation-after.jpg"
-              data-before="./images/portfolio-renovation-before.jpg"
-              data-after-alt="Светлая комната с чистым плиточным полом после ремонта"
-              data-before-alt="Строительная пыль и следы обуви на плиточном полу"
-              alt="Светлая комната с чистым плиточным полом после ремонта"
-              width="960" height="640" loading="lazy">
-            <div class="comparison" role="group" aria-label="Фото комнаты после ремонта"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-renovation-photo">До</button>
-            <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-renovation-photo">После</button></div>
+            <button class="case-preview" type="button" aria-label="Показать фото после уборки комнаты после ремонта" aria-pressed="false">
+              <img id="case-renovation-photo" class="case-before" src="./images/gallery-renovation-before.jpg" alt="" width="2752" height="1536" loading="lazy">
+              <img class="case-after" src="./images/gallery-renovation-after.jpg" alt="" width="2752" height="1536" loading="lazy">
+              <span class="case-state" aria-hidden="true"><span>До</span><span>После</span></span>
+            </button>
           </figure>
           <div class="case-body">
-            <p class="case-meta">Плитка и стекло</p>
+            <p class="case-meta">Пол и стекло</p>
             <h3 id="case-renovation-title" data-reveal="copy">Уборка комнаты после ремонта</h3>
-            <p>Удаление строительной пыли с плитки, плинтусов и окна.</p>
+            <p>Удаление строительной пыли с пола, плинтусов и окон.</p>
           </div>
         </article>
       </div>
