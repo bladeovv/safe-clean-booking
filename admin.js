@@ -5,11 +5,14 @@ const slotForm = document.querySelector("#slot-form");
 const copySlotsForm = document.querySelector("#copy-slots-form");
 const deleteAllOrders = document.querySelector("#delete-all-orders");
 const dayInput = document.querySelector("#admin-day");
-const todayButton = document.querySelector("#admin-today");
-const tomorrowButton = document.querySelector("#admin-tomorrow");
+const quickDays = document.querySelector("#admin-quick-days");
+const presetButtons = [...document.querySelectorAll("#slot-presets button")];
+const addWindowsButton = slotForm.querySelector('[type="submit"]');
 const slotList = document.querySelector("#admin-slots");
 const orderList = document.querySelector("#admin-bookings");
 const dateFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const shortDateFormat = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", timeZone: "UTC" });
+const shortWeekdayFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "short", timeZone: "UTC" });
 const clockLabel = (minute) => String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
 const toMinutes = (value) => {
   const [hours, minutes] = value.split(":").map(Number);
@@ -50,7 +53,7 @@ function listRow(list, title, details, actions = [], status) {
   for (const [label, handler] of actions) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "button button-ghost button-small";
+    button.className = "button button-small " + (label === "Подтвердить" ? "button-primary" : "button-ghost");
     button.textContent = label;
     if (label === "Удалить заявку") button.classList.add("admin-danger");
     button.setAttribute("aria-label", label + " · " + title);
@@ -75,8 +78,9 @@ async function runAdminChange(button, change) {
   } catch (error) {
     statusLine.textContent = error.message;
   } finally {
-    if (button !== deleteAllOrders) button.disabled = false;
     writing = false;
+    if (button === addWindowsButton) updateAddWindowsButton();
+    else if (button !== deleteAllOrders) button.disabled = false;
   }
 }
 
@@ -124,14 +128,23 @@ function renderOrders(bookings) {
       ...row.extras, row.zone, row.address, row.name, row.phone, channelLabels[row.channel], money.format(row.total),
       row.custom && "Своя услуга: " + row.custom, row.comment && "Комментарий: " + row.comment,
     ].filter(Boolean).join(" · ");
+    const needsConfirmation = row.mode === "manual" && !row.confirmed;
     const status = row.cancelled ? { kind: "cancelled", label: "Отменена" }
-      : row.mode === "manual" ? { kind: "new", label: "Новая" }
+      : needsConfirmation ? { kind: "new", label: "Новая" }
         : { kind: "confirmed", label: "Подтверждена" };
-    const actions = row.cancelled ? [] : [["Отменить", async () => {
-      if (!confirm("Отменить эту запись? Время снова может стать доступным.")) return;
-      await adminApi("/api/admin/cancel", { id: row.id });
-      return "Запись отменена.";
-    }]];
+    const actions = [];
+    if (!row.cancelled) {
+      if (needsConfirmation) actions.push(["Подтвердить", async () => {
+        await adminApi("/api/admin/orders/confirm", { id: row.id });
+        return "Заявка подтверждена.";
+      }]);
+      actions.push(["Отменить", async () => {
+        const message = row.mode === "manual" ? "Отменить эту заявку?" : "Отменить эту запись? Время снова может стать доступным.";
+        if (!confirm(message)) return;
+        await adminApi("/api/admin/cancel", { id: row.id });
+        return "Заявка отменена.";
+      }]);
+    }
     actions.push(["Удалить заявку", async () => {
       if (!confirm("Удалить заявку из базы? Восстановить её будет нельзя.")) return;
       await adminApi("/api/admin/orders/delete", { id: row.id });
@@ -144,14 +157,11 @@ function renderOrders(bookings) {
 async function refreshAdmin() {
   const version = ++readVersion;
   const query = dayInput.value ? "?" + new URLSearchParams({ day: dayInput.value }) : "";
-  const { today, tomorrow, day, slots, bookings } = await adminApi("/api/admin/schedule" + query);
+  const { today, day, slots, bookings } = await adminApi("/api/admin/schedule" + query);
   if (version !== readVersion) return;
   dayInput.value = day;
   copySlotsForm.elements.targetDay.min = today;
-  todayButton.value = today;
-  tomorrowButton.value = tomorrow;
-  todayButton.setAttribute("aria-pressed", String(day === today));
-  tomorrowButton.setAttribute("aria-pressed", String(day === tomorrow));
+  renderQuickDays(today, day);
   document.querySelector("#admin-slots-title").textContent = "Окна приезда · " + dateFormat.format(new Date(day + "T12:00Z"));
   renderSlots(slots);
   renderOrders(bookings);
@@ -161,31 +171,86 @@ function showAdminError(error) {
   statusLine.textContent = "Не удалось обновить панель. " + error.message;
 }
 
-for (const button of [todayButton, tomorrowButton]) {
-  button.addEventListener("click", () => {
-    if (!button.value) return;
-    dayInput.value = button.value;
-    refreshAdmin().catch(showAdminError);
-  });
+/* Неделя строится от московской даты сервера. UTC здесь нужен для календарного перебора дат. */
+function renderQuickDays(today, selectedDay) {
+  if (quickDays.dataset.today !== today) {
+    quickDays.dataset.today = today;
+    const firstDay = Date.parse(today + "T12:00Z");
+    const buttons = Array.from({ length: 7 }, (_, offset) => {
+      const date = new Date(firstDay + offset * 86400000);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "button button-ghost button-small";
+      button.value = date.toISOString().slice(0, 10);
+      const label = document.createElement("span");
+      label.textContent = offset === 0 ? "Сегодня" : offset === 1 ? "Завтра" : shortWeekdayFormat.format(date);
+      const caption = document.createElement("span");
+      caption.textContent = shortDateFormat.format(date);
+      button.append(label, caption);
+      return button;
+    });
+    quickDays.replaceChildren(...buttons);
+  }
+  for (const button of quickDays.children) {
+    button.setAttribute("aria-pressed", String(button.value === selectedDay));
+  }
 }
-dayInput.addEventListener("change", () => refreshAdmin().catch(showAdminError));
 
-for (const button of document.querySelectorAll("#slot-presets button")) {
+function selectScheduleDay() {
+  for (const button of quickDays.children) {
+    button.setAttribute("aria-pressed", String(button.value === dayInput.value));
+  }
+  slotList.replaceChildren();
+  listRow(slotList, "Загружаем окна приезда", "");
+  refreshAdmin().catch(showAdminError);
+}
+
+quickDays.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button || button.value === dayInput.value) return;
+  dayInput.value = button.value;
+  selectScheduleDay();
+});
+dayInput.addEventListener("change", selectScheduleDay);
+
+/* Ручное время можно сочетать с пресетами. Совпадающие значения сохраняются один раз. */
+function selectedStarts() {
+  const times = presetButtons.filter((button) => button.getAttribute("aria-pressed") === "true").map((button) => button.value);
+  if (slotForm.elements.start.value) times.push(slotForm.elements.start.value);
+  return [...new Set(times.map(toMinutes))];
+}
+
+function updateAddWindowsButton() {
+  const count = selectedStarts().length;
+  addWindowsButton.disabled = writing || count === 0;
+  addWindowsButton.textContent = count ? `Добавить окна (${count})` : "Добавить окна";
+}
+
+slotForm.elements.start.addEventListener("input", updateAddWindowsButton);
+slotForm.elements.start.addEventListener("change", updateAddWindowsButton);
+for (const button of presetButtons) {
   button.addEventListener("click", () => {
-    slotForm.elements.start.value = button.value;
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    updateAddWindowsButton();
   });
 }
 
 slotForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!dayInput.reportValidity()) return;
-  const values = new FormData(slotForm);
-  runAdminChange(event.submitter ?? slotForm.querySelector('[type="submit"]'), async () => {
-    await adminApi("/api/admin/slots", {
-      action: "add", day: dayInput.value, start: toMinutes(values.get("start")),
-      capacity: Number(values.get("capacity")),
+  const starts = selectedStarts();
+  if (!starts.length) return;
+  runAdminChange(addWindowsButton, async () => {
+    const { added, existing, past } = await adminApi("/api/admin/slots", {
+      action: "add-many", day: dayInput.value, starts,
+      capacity: Number(slotForm.elements.capacity.value),
     });
-    return "Окно добавлено.";
+    for (const button of presetButtons) button.setAttribute("aria-pressed", "false");
+    slotForm.elements.start.value = "";
+    const messages = [`Добавлено окон: ${added}.`];
+    if (existing.length) messages.push("Уже в расписании: " + existing.map(clockLabel).join(", ") + ".");
+    if (past.length) messages.push("Время прошло: " + past.map(clockLabel).join(", ") + ".");
+    return messages.join(" ");
   });
 });
 

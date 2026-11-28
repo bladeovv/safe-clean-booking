@@ -16,31 +16,35 @@
 
     <!-- Одна дата задаёт список окон и дату добавления. -->
     <div class="admin-date-tools">
-      <button class="button button-ghost" type="button" id="admin-today">Сегодня</button>
-      <button class="button button-ghost" type="button" id="admin-tomorrow">Завтра</button>
+      <div class="admin-quick-days" id="admin-quick-days" role="group" aria-label="Ближайшие дни"></div>
       <label class="field">Дата расписания<input type="date" id="admin-day" required></label>
     </div>
     <p role="status" id="admin-status" class="form-note"></p>
 
     <div class="calculator-layout">
       <section class="price-panel">
-        <h2>Добавить окно</h2>
+        <h2>Добавить окна</h2>
         <form id="slot-form" class="dialog-form">
           <fieldset class="area-field">
-            <legend>Время начала</legend>
+            <legend>Выберите одно или несколько окон</legend>
             <div class="admin-actions" id="slot-presets">
-              <button class="button button-ghost button-small" type="button" value="09:00">09:00</button>
-              <button class="button button-ghost button-small" type="button" value="12:00">12:00</button>
-              <button class="button button-ghost button-small" type="button" value="13:00">13:00</button>
-              <button class="button button-ghost button-small" type="button" value="16:00">16:00</button>
-              <button class="button button-ghost button-small" type="button" value="20:00">20:00</button>
+              <button class="button button-ghost button-small" type="button" value="08:00" aria-pressed="false">08:00</button>
+              <button class="button button-ghost button-small" type="button" value="09:00" aria-pressed="false">09:00</button>
+              <button class="button button-ghost button-small" type="button" value="10:00" aria-pressed="false">10:00</button>
+              <button class="button button-ghost button-small" type="button" value="11:00" aria-pressed="false">11:00</button>
+              <button class="button button-ghost button-small" type="button" value="12:00" aria-pressed="false">12:00</button>
+              <button class="button button-ghost button-small" type="button" value="13:00" aria-pressed="false">13:00</button>
+              <button class="button button-ghost button-small" type="button" value="14:00" aria-pressed="false">14:00</button>
+              <button class="button button-ghost button-small" type="button" value="16:00" aria-pressed="false">16:00</button>
+              <button class="button button-ghost button-small" type="button" value="17:00" aria-pressed="false">17:00</button>
+              <button class="button button-ghost button-small" type="button" value="20:00" aria-pressed="false">20:00</button>
             </div>
           </fieldset>
           <div class="form-columns">
-            <label class="field">Время приезда<input type="time" name="start" min="08:00" max="20:00" required></label>
+            <label class="field">Своё время приезда <span class="form-note">Можно указать отдельно или добавить к выбранным</span><input type="time" name="start" min="08:00" max="20:00"></label>
           </div>
           <label class="field">Количество бригад<input type="number" name="capacity" min="1" max="20" value="1" required></label>
-          <button class="button button-primary" type="submit">Добавить окно</button>
+          <button class="button button-primary" type="submit" disabled>Добавить окна</button>
         </form>
       </section>
 

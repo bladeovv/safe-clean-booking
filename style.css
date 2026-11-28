@@ -502,6 +502,10 @@ img {
   object-fit: cover;
   background: var(--accent-soft);
 }
+
+/* Для обоих кадров прихожей смещаем видимую область к порогу. */
+.case-media-entry img { object-position: 50% 85%; }
+
 .comparison {
   position: absolute;
   bottom: .75rem;
@@ -525,9 +529,11 @@ img {
   font-weight: 700;
   transition: background var(--transition), color var(--transition);
 }
-.comparison button:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .comparison button:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
 }
 .comparison button[aria-pressed="true"] {
   background: var(--accent);
@@ -1488,6 +1494,33 @@ img {
   min-width: 0;
 }
 
+/* Выравниваем поля контактов, когда длинная подпись имени переносится. */
+.booking-contact-fields { align-items: end; }
+
+/* Два отдельных поля внутри одной кремовой рамки. */
+.booking-name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-main);
+}
+
+.booking-name-fields input {
+  min-width: 0;
+  padding-inline: clamp(.5rem, 1vw, .75rem);
+  border: 0;
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+  background: transparent;
+}
+
+.booking-name-fields input + input {
+  border-inline-start: 1px solid var(--border);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.booking-name-fields input:focus-visible { outline-offset: -2px; }
+
 .booking-comment textarea {
   width: 100%;
   padding: .65rem .8rem;
@@ -1615,9 +1648,39 @@ img {
   margin-bottom: .75rem;
 }
 
-.admin-date-tools [aria-pressed="true"] {
+.admin-schedule :is(.admin-quick-days, #slot-presets) [aria-pressed="true"] {
   background: var(--accent);
   color: var(--bg-card);
+}
+
+/* Дни и время переносятся без горизонтальной прокрутки. */
+.admin-quick-days {
+  display: grid;
+  flex: 1 1 38rem;
+  grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+  gap: .4rem;
+}
+
+.admin-quick-days .button {
+  flex-direction: column;
+  gap: .18rem;
+  min-height: 3rem;
+  padding: .4rem;
+}
+
+.admin-quick-days .button span:first-child { text-transform: capitalize; }
+.admin-quick-days .button span:last-child { font-weight: 500; }
+
+.admin-schedule #slot-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  gap: .4rem;
+  margin-top: .45rem;
+}
+
+.admin-schedule #slot-presets .button {
+  padding-inline: .4rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .admin-schedule #admin-status {
@@ -1627,4 +1690,317 @@ img {
 
 .admin-schedule .admin-actions .button {
   min-height: 44px;
+}
+
+/* Клиентская страница. Больше воздуха, спокойные поверхности и явные точки действия. */
+.customer-site {
+  --section-space: clamp(3.5rem, 6.9vw, 6.5rem);
+  --transition: 200ms cubic-bezier(.2, .65, .3, 1);
+  --shadow-card: 0 4px 18px rgb(20 30 34 / 4%);
+  --shadow-raised: 0 10px 26px rgb(11 110 104 / 9%);
+  --customer-card-inset: clamp(1rem, 1.9vw, 1.55rem);
+  --customer-sage-surface: color-mix(in srgb, var(--accent-soft) 64%, var(--bg-main));
+}
+
+/* Фон лендинга. Этот блок можно убрать, чтобы вернуть сплошные подложки. */
+.customer-site main {
+  background-image: radial-gradient(ellipse at 95% 0, var(--accent-soft), var(--clear) 68%);
+  background-repeat: no-repeat;
+  background-size: 100% clamp(24rem, 62vw, 42rem);
+}
+
+/* Свечение первого экрана. Этот блок вместе с его медиазапросами можно убрать отдельно. */
+.customer-site .hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.customer-site .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2% 1% 2% 38%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 36% at 61% 37%, color-mix(in srgb, var(--accent) 24%, transparent), transparent),
+    radial-gradient(ellipse 34% 34% at 35% 65%, color-mix(in srgb, var(--accent-gold) 20%, transparent), transparent);
+  opacity: .76;
+}
+
+/* Двигается только слой света, чтобы текст, фото и кнопки не смещались. */
+@media (prefers-reduced-motion: no-preference) {
+  .customer-site .hero::before {
+    animation: safe-clean-sage-light 10s ease-in-out 2 alternate both;
+  }
+}
+
+@keyframes safe-clean-sage-light {
+  from { transform: translate(-3%, 0); opacity: .66; }
+  to { transform: translate(1%, 1.5%); opacity: .92; }
+}
+
+@media (max-width: 49rem) {
+  .customer-site .hero::before {
+    inset: 38% 4% 1%;
+    opacity: .52;
+  }
+}
+
+@media (max-width: 49rem) and (prefers-reduced-motion: no-preference) {
+  .customer-site .hero::before { animation-name: safe-clean-sage-light-mobile; }
+}
+
+@keyframes safe-clean-sage-light-mobile {
+  from { transform: translate(-2%, 0); opacity: .42; }
+  to { transform: translate(1%, 1%); opacity: .65; }
+}
+
+/* Полноширинные секции сходятся по цвету на стыках. Тепло у фотографий остаётся локальным. */
+.customer-site #services {
+  background: linear-gradient(var(--bg-main), var(--bg-secondary) 16% 82%, var(--bg-main));
+}
+
+.customer-site #portfolio {
+  background: radial-gradient(ellipse 49% 48% at 50% 50%,
+    color-mix(in srgb, var(--accent-gold) 7%, transparent), transparent);
+}
+
+.customer-site #prices {
+  background: linear-gradient(var(--bg-main), var(--customer-sage-surface) 32%);
+}
+
+.customer-site #calculator {
+  background:
+    radial-gradient(ellipse 48% 46% at 51% 51%, color-mix(in srgb, var(--accent-soft) 44%, transparent), transparent),
+    linear-gradient(var(--customer-sage-surface), var(--bg-secondary) 36%, var(--bg-main));
+}
+
+.customer-site #faq {
+  background: linear-gradient(var(--bg-main), var(--bg-secondary));
+}
+
+/* Навигация. Тонкая общая рамка на десктопе, отдельные крупные цели в раскрытом меню. */
+.customer-site .header-nav {
+  gap: .25rem;
+  padding: .25rem;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-control);
+}
+
+.customer-site .header-nav > a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem clamp(.55rem, 1vw, .9rem);
+  border-radius: var(--radius-small);
+  color: var(--accent-hover);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--transition);
+}
+
+.customer-site .header-nav > a:focus-visible,
+.customer-site .header-nav > a:active {
+  background-color: var(--accent-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .customer-site .header-nav > a:hover { background-color: var(--accent-soft); }
+}
+
+@media (max-width: 61rem) {
+  .customer-site .header-nav {
+    gap: .4rem;
+    padding: .55rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-site .header-nav > a {
+    justify-content: center;
+    border: 1px solid var(--border);
+    background-color: var(--bg-secondary);
+  }
+
+  .customer-site .nav-callback {
+    grid-column: 1 / -1;
+    min-height: 2.75rem;
+    margin: .15rem 0 0;
+  }
+}
+
+/* Действия под прайсом остаются в потоке и переносятся на узком экране. */
+.pricing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+@media (max-width: 34rem) {
+  .pricing-actions { display: grid; }
+}
+
+.customer-site .hero h1 {
+  line-height: 1.07;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.customer-site .hero-content > p {
+  max-width: 47ch;
+  line-height: 1.7;
+}
+
+.customer-site .hero-actions {
+  gap: .65rem;
+}
+
+.customer-site .rating-card {
+  left: 1rem;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+}
+
+.customer-site .section-heading {
+  margin-bottom: clamp(1.65rem, 3.2vw, 2.75rem);
+}
+
+.customer-site .section-heading h2 {
+  font-size: clamp(2rem, 4.25vw, 3.65rem);
+  line-height: 1.1;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+
+.customer-site .section-heading p {
+  max-width: 58ch;
+  margin-top: .75rem;
+}
+
+.customer-site .faq-layout .section-heading { margin-bottom: 0; }
+
+.customer-site :is(.services-grid, .portfolio-grid) {
+  gap: clamp(.85rem, 1.6vw, 1.35rem);
+}
+
+.customer-site :is(.benefit, .service-card, .case-card, .price-panel) {
+  border-radius: 1rem;
+}
+
+.customer-site :is(.service-card, .case-body) {
+  padding: var(--customer-card-inset);
+}
+
+.customer-site :is(.case-body h3, .service-card h3, .price-panel h3) {
+  letter-spacing: -.025em;
+}
+
+.customer-site .service-card h3 { line-height: 1.23; }
+.customer-site .benefit { line-height: 1.55; }
+
+.customer-site :is(.service-bottom, .pricing-actions) .button {
+  min-height: 2.75rem;
+}
+
+.customer-site .case-card:focus-within {
+  border-color: var(--border-hover);
+}
+
+.customer-site .faq-list summary {
+  transition: color var(--transition);
+}
+
+/* Фон сводок помогает отличить результат от полей ввода. */
+.customer-site :is(#calculator, #booking) .section-heading h2 {
+  color: var(--accent-hover);
+}
+
+.customer-site #calculator .calculator-layout {
+  gap: clamp(1rem, 2.6vw, 2rem);
+}
+
+.customer-site .calculator-result {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-color: var(--border-hover);
+  background: var(--accent-soft);
+}
+
+.customer-site .calculator-total {
+  font-size: clamp(2.1rem, 5.4vw, 3.65rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.05em;
+}
+
+.customer-site .quick-booking {
+  padding: clamp(1.15rem, 3.35vw, 2.85rem);
+}
+
+.customer-site :is(.booking-summary, .booking-next) {
+  background: var(--bg-secondary);
+}
+
+.customer-site .booking-success-banner {
+  border: 1px solid var(--border);
+}
+
+/* Transform двигает только сам элемент. Состояния radio и checkbox остаются нативными. */
+.customer-site :is(.booking-chips label > span, .calculator-extras label, .area-options label > span, .comparison button) {
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .customer-site :is(.benefit, .service-card):hover { transform: translateY(-2px); }
+  .customer-site .button-primary:not(:disabled):hover { transform: translateY(-1px); }
+  .customer-site .faq-list summary:hover { color: var(--accent); }
+  .customer-site .booking-chips label:hover input:not(:checked, :disabled) + span {
+    border-color: var(--border-hover);
+    background-color: var(--bg-secondary);
+  }
+}
+
+.customer-site .button:not(:disabled):active,
+.customer-site .booking-chips label:active input:not(:disabled) + span,
+.customer-site .area-options label:active input:not(:disabled) + span,
+.customer-site .calculator-extras label:active:has(input:not(:disabled)),
+.customer-site .comparison button:not(:disabled):active {
+  transform: scale(.97);
+}
+
+@media (max-width: 34rem) {
+  .customer-site .hero h1 { font-size: clamp(2rem, 8.2vw, 2.85rem); }
+  .customer-site .hero-actions .button { min-height: 3rem; }
+  .customer-site .rating-card { left: .65rem; bottom: .65rem; }
+  .customer-site #prices :is(thead th, small) { font-size: .6875rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .customer-site .has-revealed {
+    animation: safe-clean-reveal 280ms cubic-bezier(.2, .65, .3, 1);
+  }
+
+  /* Текст поднимается чуть заметнее, чем сводки. Подпись следует за заголовком. */
+  .customer-site [data-reveal="title"].has-revealed,
+  .customer-site [data-reveal="copy"].has-revealed {
+    animation: safe-clean-text-reveal 440ms cubic-bezier(.18, .72, .25, 1) backwards;
+  }
+
+  .customer-site .section-heading [data-reveal="copy"].has-revealed {
+    animation-delay: 55ms;
+  }
+}
+
+@keyframes safe-clean-text-reveal {
+  from { transform: translateY(.6rem); opacity: .68; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes safe-clean-reveal {
+  from { transform: translateY(5px); opacity: .85; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-site :is(.button, .benefit, .service-card, .booking-chips span, .area-options span, .calculator-extras label, .comparison button) {
+    transform: none !important;
+  }
 }

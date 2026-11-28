@@ -28,7 +28,8 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS deleted_requests (request_id TEXT PRIMARY KEY);
   CREATE TABLE IF NOT EXISTS manual_requests (
     id TEXT PRIMARY KEY, request_id TEXT UNIQUE NOT NULL, details TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, cancelled INTEGER NOT NULL DEFAULT 0
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, cancelled INTEGER NOT NULL DEFAULT 0,
+    confirmed INTEGER NOT NULL DEFAULT 0
   );
 `);
 const minutes = { regular: [90, 1.5], deep: [120, 3], renovation: [150, 4], upholstery: [90, 45], windows: [90, 25], carpets: [90, 10], move: [120, 3], kitchen: [60, 120] };
@@ -193,15 +194,36 @@ function matchingSlots({ day, start }) {
     .all(day, start);
 }
 
-function saveSlot({ day, start, finish = start + 1, capacity = 1 }) {
+function saveSlot({ day, start, finish = start + 1, capacity = 1 }, now = new Date()) {
   if (!validDay(day) || !Number.isInteger(start) || !Number.isInteger(finish) ||
       start < 480 || start > 1200 || finish > 1260 || finish <= start ||
       !Number.isInteger(capacity) || capacity < 1 || capacity > 20) {
     reject(400, "Укажите дату, начало с 08:00 до 20:00, конец до 21:00 и от 1 до 20 бригад.");
   }
-  if (!futureSlot({ day, start }, new Date())) reject(400, "Выберите время в будущем.");
+  if (!futureSlot({ day, start }, now)) reject(400, "Выберите время в будущем.");
   if (matchingSlots({ day, start, finish }).length) reject(409, "Такой интервал уже есть в расписании.");
   addPlaces(day, start, finish, capacity, true);
+}
+
+// Пакет сохраняется в транзакции editSlot. Существующие окна остаются со своими настройками.
+function saveSlots({ day, starts, capacity }) {
+  const now = new Date();
+  if (!validDay(day) || day < dateKey(now)) reject(400, "Выберите сегодняшнюю или будущую дату.");
+  if (!Array.isArray(starts) || !starts.length || starts.length > 11 ||
+      starts.some((start) => !Number.isInteger(start) || start < 480 || start > 1200) ||
+      !Number.isInteger(capacity) || capacity < 1 || capacity > 20) {
+    reject(400, "Выберите время с 08:00 до 20:00 и укажите от 1 до 20 бригад.");
+  }
+  const result = { added: 0, existing: [], past: [] };
+  for (const start of [...new Set(starts)].sort((a, b) => a - b)) {
+    if (!futureSlot({ day, start }, now)) result.past.push(start);
+    else if (matchingSlots({ day, start }).length) result.existing.push(start);
+    else {
+      saveSlot({ day, start, capacity }, now);
+      result.added++;
+    }
+  }
+  return result;
 }
 
 function addPlaces(day, start, finish, capacity, open) {
@@ -251,6 +273,8 @@ function editSlot(data) {
     let result = { ok: true };
     if (action === "add") {
       saveSlot(data);
+    } else if (action === "add-many") {
+      result = saveSlots(data);
     } else if (action === "copy") {
       result = copySlots(data);
     } else {
@@ -323,6 +347,9 @@ function initializeSchedule() {
     if (!db.prepare("PRAGMA table_info(slots)").all().some((column) => column.name === "deleted")) {
       db.exec("ALTER TABLE slots ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0");
     }
+    if (!db.prepare("PRAGMA table_info(manual_requests)").all().some((column) => column.name === "confirmed")) {
+      db.exec("ALTER TABLE manual_requests ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0");
+    }
     const firstRun = db.prepare("INSERT OR IGNORE INTO schedule_setup(id) VALUES (1)").run().changes;
     const hasData = db.prepare("SELECT 1 FROM slots UNION ALL SELECT 1 FROM bookings UNION ALL SELECT 1 FROM manual_requests LIMIT 1").get();
     if (firstRun && !hasData) {
@@ -390,8 +417,8 @@ const server = createServer(async (req, res) => {
       const slots = adminSchedule(day, now);
       const bookings = db.prepare("SELECT team, details, cancelled FROM bookings ORDER BY day DESC,start DESC LIMIT 200").all()
         .map((entry) => ({ ...JSON.parse(entry.details), team: entry.team, cancelled: Boolean(entry.cancelled) }));
-      const requests = db.prepare("SELECT details, cancelled FROM manual_requests ORDER BY rowid DESC LIMIT 200").all()
-        .map((entry) => ({ ...JSON.parse(entry.details), cancelled: Boolean(entry.cancelled) }));
+      const requests = db.prepare("SELECT details, cancelled, confirmed FROM manual_requests ORDER BY rowid DESC LIMIT 200").all()
+        .map((entry) => ({ ...JSON.parse(entry.details), cancelled: Boolean(entry.cancelled), confirmed: Boolean(entry.confirmed) }));
       return send(res, 200, { today, tomorrow, day, slots, bookings: [...requests, ...bookings] });
     }
     if (req.method === "POST" && path === "/api/admin/slots") {
@@ -399,6 +426,17 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "POST" && path === "/api/admin/orders/delete") {
       return send(res, 200, deleteOrders(await readBody(req)));
+    }
+    if (req.method === "POST" && path === "/api/admin/orders/confirm") {
+      const { id } = await readBody(req);
+      if (typeof id !== "string" || !id) reject(400, "Укажите номер заявки.");
+      // Подтверждение заявки фиксирует её статус. Окно бронируется только при записи на время.
+      const updated = db.prepare("UPDATE manual_requests SET confirmed=1 WHERE id=? AND cancelled=0").run(id);
+      if (!updated.changes) {
+        if (db.prepare("SELECT 1 FROM manual_requests WHERE id=?").get(id)) reject(409, "Заявка уже отменена.");
+        reject(404, "Заявка не найдена.");
+      }
+      return send(res, 200, { ok: true });
     }
     if (req.method === "POST" && path === "/api/admin/cancel") {
       const { id } = await readBody(req);

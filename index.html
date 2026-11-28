@@ -17,7 +17,7 @@
   <script src="./script.js" defer></script>
   <script src="./booking.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="customer-site">
   <!-- Библиотека контурных иконок. Символы переиспользуются через use и наследуют цвет текста. -->
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3c0 5-2 7-7 7 5 0 7 2 7 7 0-5 2-7 7-7-5 0-7-2-7-7Z"/><path d="M18.5 14v7m-3.5-3.5h7"/></symbol>
@@ -121,13 +121,13 @@
     <section class="section section-tinted" id="services" aria-labelledby="services-title">
       <div class="container">
         <div class="section-heading">
-          <h2 id="services-title">Услуги и химчистка</h2>
-          <p>От регулярной уборки до чистки мебели и наведения порядка после ремонта.</p>
+          <h2 id="services-title" data-reveal="title">Услуги и химчистка</h2>
+          <p data-reveal="copy">От регулярной уборки до чистки мебели и наведения порядка после ремонта.</p>
         </div>
         <div class="services-grid">
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <h3>Поддерживающая уборка</h3>
+            <h3 data-reveal="copy">Поддерживающая уборка</h3>
             <ul class="check-list">
               <li>Убираем пыль и моем полы</li>
               <li>Очищаем кухонные поверхности</li>
@@ -140,7 +140,7 @@
           </article>
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
-            <h3>Генеральная уборка</h3>
+            <h3 data-reveal="copy">Генеральная уборка</h3>
             <ul class="check-list">
               <li>Вымываем плинтусы и двери</li>
               <li>Удаляем жир и известковый налёт</li>
@@ -153,7 +153,7 @@
           </article>
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span>
-            <h3>Уборка после ремонта</h3>
+            <h3 data-reveal="copy">Уборка после ремонта</h3>
             <ul class="check-list">
               <li>Собираем мелкую строительную пыль</li>
               <li>Очищаем рамы и подоконники</li>
@@ -166,7 +166,7 @@
           </article>
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg></span>
-            <h3>Химчистка мебели и матрасов</h3>
+            <h3 data-reveal="copy">Химчистка мебели и матрасов</h3>
             <ul class="check-list">
               <li>Подбираем состав под тип ткани</li>
               <li>Обрабатываем пятна и загрязнения</li>
@@ -180,7 +180,7 @@
           <!-- Дополнительные услуги занимают следующий ряд на широком экране. -->
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span>
-            <h3>Мойка окон</h3>
+            <h3 data-reveal="copy">Мойка окон</h3>
             <ul class="check-list">
               <li>Моем стёкла с доступных сторон</li>
               <li>Очищаем рамы и подоконники</li>
@@ -193,7 +193,7 @@
           </article>
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span>
-            <h3>Химчистка ковров</h3>
+            <h3 data-reveal="copy">Химчистка ковров</h3>
             <ul class="check-list">
               <li>Подбираем способ чистки по типу ворса</li>
               <li>Удаляем пыль и обрабатываем пятна</li>
@@ -206,7 +206,7 @@
           </article>
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <h3>Уборка после переезда</h3>
+            <h3 data-reveal="copy">Уборка после переезда</h3>
             <ul class="check-list">
               <li>Убираем пыль с полок и плинтусов</li>
               <li>Моем полы и пустые шкафы внутри</li>
@@ -219,7 +219,7 @@
           </article>
           <article class="service-card">
             <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
-            <h3>Глубокая уборка кухни</h3>
+            <h3 data-reveal="copy">Глубокая уборка кухни</h3>
             <ul class="check-list">
               <li>Убираем жир с плиты, фартука и вытяжки снаружи</li>
               <li>Моем столешницу и фасады</li>
@@ -236,63 +236,63 @@
     <!-- Портфолио. Фото «до» и «после» лежат отдельными файлами, чтобы их было легко заменить. -->
     <section class="section container" id="portfolio" aria-labelledby="portfolio-title">
       <div class="section-heading heading-row">
-        <div><h2 id="portfolio-title">До / После</h2>
-        <p>Переключите фото, чтобы рассмотреть разницу.</p></div>
+        <div><h2 id="portfolio-title" data-reveal="title">До / После</h2>
+        <p data-reveal="copy">Переключите фото, чтобы рассмотреть разницу. Кадры «До» отредактированы для демонстрации.</p></div>
         <span class="badge badge-neutral">Демонстрационные примеры</span>
       </div>
       <div class="portfolio-grid">
         <article class="case-card" aria-labelledby="case-apartment-title">
           <figure class="case-media">
-            <img id="case-apartment-photo" src="./images/apartment-after-v3.jpg"
-              data-after="./images/apartment-after-v3.jpg"
-              data-before="./images/apartment-before-v3.jpg"
-              data-after-alt="Гостиная после уборки с чистым диваном, столом и окном"
-              data-before-alt="Гостиная до уборки с пятнами на диване и следами чая на столе"
-              alt="Гостиная после уборки с чистым диваном, столом и окном"
+            <img id="case-apartment-photo" src="./images/portfolio-bathroom-after.jpg"
+              data-after="./images/portfolio-bathroom-after.jpg"
+              data-before="./images/portfolio-bathroom-before.jpg"
+              data-after-alt="Белая ванна и смеситель после уборки"
+              data-before-alt="Ванна и смеситель со следами воды и мыльного налёта"
+              alt="Белая ванна и смеситель после уборки"
               width="960" height="640" loading="lazy">
-            <div class="comparison" role="group" aria-label="Фото гостиной"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-apartment-photo">До</button>
+            <div class="comparison" role="group" aria-label="Фото ванной"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-apartment-photo">До</button>
             <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-apartment-photo">После</button></div>
           </figure>
           <div class="case-body">
-            <p class="case-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 5 часов</p>
-            <h3 id="case-apartment-title">Генеральная уборка квартиры, 64 м²</h3>
-            <p>Удалили пятна с обивки и столика, вымыли пол и стёкла.</p>
+            <p class="case-meta">Сантехника</p>
+            <h3 id="case-apartment-title" data-reveal="copy">Уборка ванной комнаты</h3>
+            <p>Удаление мыльного налёта и следов воды с ванны и смесителя.</p>
           </div>
         </article>
         <article class="case-card" aria-labelledby="case-sofa-title">
-          <figure class="case-media">
-            <img id="case-sofa-photo" src="./images/sofa-after-v2.jpg"
-              data-after="./images/sofa-after-v2.jpg"
-              data-before="./images/sofa-before-v2.jpg"
-              data-after-alt="Светлый угловой диван после химчистки"
-              data-before-alt="Пятна на сиденье углового дивана до химчистки"
-              alt="Светлый угловой диван после химчистки"
+          <figure class="case-media case-media-entry">
+            <img id="case-sofa-photo" src="./images/portfolio-entry-after.jpg"
+              data-after="./images/portfolio-entry-after.jpg"
+              data-before="./images/portfolio-entry-before.jpg"
+              data-after-alt="Чистый деревянный пол и белая дверь в прихожей"
+              data-before-alt="Пыльные следы обуви на полу прихожей"
+              alt="Чистый деревянный пол и белая дверь в прихожей"
               width="960" height="640" loading="lazy">
-            <div class="comparison" role="group" aria-label="Фото дивана"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-sofa-photo">До</button>
+            <div class="comparison" role="group" aria-label="Фото прихожей"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-sofa-photo">До</button>
             <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-sofa-photo">После</button></div>
           </figure>
           <div class="case-body">
-            <p class="case-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 2 часа</p>
-            <h3 id="case-sofa-title">Химчистка углового дивана</h3>
-            <p>Убрали пятна из фактурной обивки и освежили ткань на всех секциях.</p>
+            <p class="case-meta">Пол и мебель</p>
+            <h3 id="case-sofa-title" data-reveal="copy">Уборка прихожей</h3>
+            <p>Удаление следов обуви на полу и пыли с мебели у входа.</p>
           </div>
         </article>
         <article class="case-card" aria-labelledby="case-renovation-title">
           <figure class="case-media">
-            <img id="case-renovation-photo" src="./images/renovation-after-v2.jpg"
-              data-after="./images/renovation-after-v2.jpg"
-              data-before="./images/renovation-before-v2.jpg"
-              data-after-alt="Светлая кухня после уборки по завершении ремонта"
-              data-before-alt="Строительная пыль и защитная бумага на кухне до уборки"
-              alt="Светлая кухня после уборки по завершении ремонта"
+            <img id="case-renovation-photo" src="./images/portfolio-renovation-after.jpg"
+              data-after="./images/portfolio-renovation-after.jpg"
+              data-before="./images/portfolio-renovation-before.jpg"
+              data-after-alt="Светлая комната с чистым плиточным полом после ремонта"
+              data-before-alt="Строительная пыль и следы обуви на плиточном полу"
+              alt="Светлая комната с чистым плиточным полом после ремонта"
               width="960" height="640" loading="lazy">
-            <div class="comparison" role="group" aria-label="Фото кухни"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-renovation-photo">До</button>
+            <div class="comparison" role="group" aria-label="Фото комнаты после ремонта"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-renovation-photo">До</button>
             <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-renovation-photo">После</button></div>
           </figure>
           <div class="case-body">
-            <p class="case-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 7 часов</p>
-            <h3 id="case-renovation-title">Уборка после ремонта, 85 м²</h3>
-            <p>Собрали строительную пыль и очистили фасады, рамы и полы.</p>
+            <p class="case-meta">Плитка и стекло</p>
+            <h3 id="case-renovation-title" data-reveal="copy">Уборка комнаты после ремонта</h3>
+            <p>Удаление строительной пыли с плитки, плинтусов и окна.</p>
           </div>
         </article>
       </div>
@@ -300,8 +300,8 @@
     <!-- Прайс-лист. Семантическая таблица сохраняется и на мобильном экране. -->
     <section class="section section-tinted" id="prices" aria-labelledby="prices-title">
       <div class="container">
-        <div class="section-heading"><h2 id="prices-title">Прозрачные цены</h2>
-        <p>Стоимость зависит от площади и состояния квартиры. Сумму согласуем до выезда.</p></div>
+        <div class="section-heading"><h2 id="prices-title" data-reveal="title">Прозрачные цены</h2>
+        <p data-reveal="copy">Стоимость зависит от площади и состояния квартиры. Сумму согласуем до выезда.</p></div>
         <div class="pricing-layout">
           <div class="price-panel apartment-price-panel">
             <h3 id="apartment-prices">Уборка квартир</h3>
@@ -333,14 +333,19 @@
             </dl>
           </div>
         </div>
+        <!-- Повторяем основные действия рядом с прайсом, где посетитель сравнивает варианты. -->
+        <div class="pricing-actions">
+          <a class="button button-primary" href="#calculator">Рассчитать стоимость</a>
+          <button class="button button-ghost" type="button" data-booking="quick">Быстрая запись</button>
+        </div>
       </div>
     </section>
     <!-- Калькулятор обновляет стоимость без ввода контактных данных. -->
     <section class="section section-tinted" id="calculator" aria-labelledby="calculator-title">
       <div class="container">
         <div class="section-heading">
-          <h2 id="calculator-title" tabindex="-1">Калькулятор стоимости</h2>
-          <p>Выберите услугу, объём работ и район выезда.</p>
+          <h2 id="calculator-title" data-reveal="title" tabindex="-1">Калькулятор стоимости</h2>
+          <p data-reveal="copy">Выберите услугу, объём работ и район выезда.</p>
         </div>
         <div class="calculator-layout">
           <form class="price-panel calculator-form" id="calculator-form">
@@ -360,7 +365,7 @@
               </div>
             </fieldset>
           </form>
-          <div class="price-panel calculator-result">
+          <div class="price-panel calculator-result" data-reveal>
             <h3>Ориентир по стоимости</h3>
             <p class="calculator-total" id="calculator-total" role="status" aria-atomic="true"></p>
             <p id="calculator-tariff" class="form-note"></p>
@@ -376,11 +381,11 @@
     <section class="section container" id="booking" aria-labelledby="booking-title">
       <div class="price-panel quick-booking">
         <div class="section-heading">
-          <h2 id="booking-title" tabindex="-1">Быстрая запись</h2>
-          <p id="booking-intro">Выберите свободный интервал приезда и подтвердите запись на сайте.</p>
+          <h2 id="booking-title" data-reveal="title" tabindex="-1">Быстрая запись</h2>
+          <p id="booking-intro" data-reveal="copy">Выберите свободный интервал приезда и подтвердите запись на сайте.</p>
         </div>
         <form class="booking-layout" id="online-booking-form">
-          <aside class="booking-summary" aria-labelledby="booking-summary-title">
+          <aside class="booking-summary" data-reveal aria-labelledby="booking-summary-title">
             <h3 id="booking-summary-title">Ваш расчёт</h3>
             <dl id="online-quote" class="extras-list" aria-live="polite"></dl>
             <p class="form-note">Расчёт предварительный. Стоимость согласуем и зафиксируем до начала работ.</p>
@@ -398,8 +403,14 @@
               <p class="booking-time-status" id="booking-time-status" role="status">Загружаем свободное время...</p>
               <div class="booking-chips" id="booking-times"></div>
             </fieldset>
-            <div class="form-columns">
-              <label class="field">Ваше имя<input name="name" maxlength="80" autocomplete="name" required></label>
+            <div class="form-columns booking-contact-fields">
+              <div class="field" role="group" aria-labelledby="booking-name-label">
+                <span id="booking-name-label">Ваше имя и фамилия <span class="form-note">(фамилия необязательна)</span></span>
+                <div class="booking-name-fields">
+                  <input name="name" maxlength="80" autocomplete="given-name" aria-label="Имя" placeholder="Имя:" required>
+                  <input name="surname" maxlength="80" autocomplete="family-name" aria-label="Фамилия (необязательно)" placeholder="Фамилия:">
+                </div>
+              </div>
               <label class="field">Телефон<input type="tel" inputmode="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
             </div>
             <label class="field booking-comment">Комментарий <span class="form-note">Необязательно</span><textarea name="comment" rows="3" maxlength="500" placeholder="Домофон, парковка, особенности уборки или животные"></textarea></label>
@@ -442,7 +453,7 @@
     <!-- Частые вопросы. Нативный details сохраняет раскрытие даже при отключённом JavaScript. -->
     <section class="section faq-section" id="faq" aria-labelledby="faq-title">
       <div class="container faq-layout">
-        <div class="section-heading"><h2 id="faq-title">Частые вопросы</h2></div>
+        <div class="section-heading"><h2 id="faq-title" data-reveal="title">Частые вопросы</h2></div>
         <div class="faq-list">
           <details name="questions">
             <summary>Какими средствами вы пользуетесь?<span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>

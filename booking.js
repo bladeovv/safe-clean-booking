@@ -398,13 +398,21 @@ onlineForm.addEventListener("submit", async (event) => {
   if (!pendingBooking) {
     if (!fullPhone.test(onlinePhone.value) || (!selectedSlot && !manualRequest) || !onlineForm.reportValidity()) return;
     const inputs = new FormData(onlineForm);
+    const firstName = inputs.get("name").trim();
+    const surname = inputs.get("surname").trim();
+    const fullName = surname ? firstName + " " + surname : firstName;
+    if (!firstName || fullName.length > 80) {
+      onlineStatus.textContent = firstName ? "Имя и фамилия вместе должны занимать не больше 80 символов." : "Введите имя.";
+      onlineForm.elements.namedItem(firstName ? "surname" : "name").focus();
+      return;
+    }
     const selection = bookingSelection();
     pendingBooking = {
       ...selection, requestId: bookingRequestId(), slotId: selectedSlot,
       expectedTotal: displayedTotal ?? bookingTotal(selection),
       mode: manualRequest ? "manual" : "booking", custom: onlineCustom,
       preferredDay: manualRequest ? shownDate : undefined,
-      name: inputs.get("name"), address: inputs.get("address"), phone: inputs.get("phone"), channel: inputs.get("channel"), comment: inputs.get("comment"),
+      name: fullName, address: inputs.get("address"), phone: inputs.get("phone"), channel: inputs.get("channel"), comment: inputs.get("comment"),
     };
     lockedBookingFields = Array.from(onlineForm.elements).filter((field) => field !== onlineSubmit && !field.disabled);
     lockedBookingFields.forEach((field) => { field.disabled = true; });
@@ -436,7 +444,7 @@ onlineForm.addEventListener("submit", async (event) => {
       ["Приезд", arrival],
       ["Длительность", receipt.custom ? "Уточняется" : durationLabel(receipt.duration)],
       ["Допуслуги", receipt.extras.join(", ") || "—"], ["Адрес", receipt.address],
-      ["Имя", receipt.name], ["Телефон", receipt.phone],
+      ["Имя и фамилия", receipt.name], ["Телефон", receipt.phone],
       ["Ориентир по стоимости", rubles(receipt.total)], ["Связь", channel],
     ]) addDetail(list, term, value);
     if (receipt.preferredDay) addDetail(list, "Пожелание по дате", dayLabel(receipt.preferredDay));

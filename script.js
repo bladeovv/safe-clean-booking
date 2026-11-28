@@ -186,3 +186,24 @@ document.querySelectorAll(".case-media").forEach((card) => {
     });
   });
 });
+
+/* Визуальное появление. Контент виден по умолчанию, в том числе без JavaScript. */
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) entry.target.classList.add("has-revealed");
+    }
+    // Запас больше смещения анимации, чтобы на границе не было повторных запусков.
+  }, { rootMargin: "-16px 0px" });
+
+  const resetObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) entry.target.classList.remove("has-revealed");
+    }
+  });
+
+  document.querySelectorAll("[data-reveal]").forEach((element) => {
+    revealObserver.observe(element);
+    resetObserver.observe(element);
+  });
+}
