@@ -22,7 +22,8 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS bookings (
     id TEXT PRIMARY KEY, request_id TEXT UNIQUE NOT NULL, slot_id INTEGER NOT NULL,
     day TEXT NOT NULL, team TEXT NOT NULL, start INTEGER NOT NULL,
-    reserved_until INTEGER NOT NULL, details TEXT NOT NULL, cancelled INTEGER NOT NULL DEFAULT 0
+    reserved_until INTEGER NOT NULL, details TEXT NOT NULL, cancelled INTEGER NOT NULL DEFAULT 0,
+    confirmed INTEGER NOT NULL DEFAULT 0
   );
   CREATE TABLE IF NOT EXISTS schedule_setup (id INTEGER PRIMARY KEY);
   CREATE TABLE IF NOT EXISTS deleted_requests (request_id TEXT PRIMARY KEY);
@@ -121,10 +122,10 @@ function book(input) {
     if (db.prepare("SELECT 1 FROM deleted_requests WHERE request_id=?").get(input.requestId)) {
       reject(410, "Эта заявка удалена. Оформите новую запись.");
     }
-    const existing = db.prepare("SELECT details FROM bookings WHERE request_id=? UNION ALL SELECT details FROM manual_requests WHERE request_id=?")
+    const existing = db.prepare("SELECT details, confirmed FROM bookings WHERE request_id=? UNION ALL SELECT details, confirmed FROM manual_requests WHERE request_id=?")
       .get(input.requestId, input.requestId);
     if (existing) {
-      const receipt = JSON.parse(existing.details);
+      const receipt = { ...JSON.parse(existing.details), confirmed: Boolean(existing.confirmed) };
       db.exec("COMMIT");
       return receipt;
     }
@@ -144,7 +145,7 @@ function book(input) {
     const now = new Date();
     const slot = anchor && matchingSlots(anchor).find((place) => isAvailable(place, estimate.duration, now));
     if (!slot) reject(409, "Это время уже недоступно. Выберите другое окно.");
-    const receipt = { ...details, mode: "booking", day: slot.day, arrival: clock(slot.start) };
+    const receipt = { ...details, mode: "booking", day: slot.day, arrival: clock(slot.start), confirmed: false };
     db.prepare("INSERT INTO bookings (id,request_id,slot_id,day,team,start,reserved_until,details) VALUES (?,?,?,?,?,?,?,?)")
       .run(id, input.requestId, slot.id, slot.day, slot.team, slot.start, slot.start + estimate.duration + 30, JSON.stringify(receipt));
     db.exec("COMMIT");
@@ -350,6 +351,10 @@ function initializeSchedule() {
     if (!db.prepare("PRAGMA table_info(manual_requests)").all().some((column) => column.name === "confirmed")) {
       db.exec("ALTER TABLE manual_requests ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0");
     }
+    if (!db.prepare("PRAGMA table_info(bookings)").all().some((column) => column.name === "confirmed")) {
+      // Записи старой версии уже были подтверждены клиенту. Новый порядок действует только на будущие заявки.
+      db.exec("ALTER TABLE bookings ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0; UPDATE bookings SET confirmed=1;");
+    }
     const firstRun = db.prepare("INSERT OR IGNORE INTO schedule_setup(id) VALUES (1)").run().changes;
     const hasData = db.prepare("SELECT 1 FROM slots UNION ALL SELECT 1 FROM bookings UNION ALL SELECT 1 FROM manual_requests LIMIT 1").get();
     if (firstRun && !hasData) {
@@ -415,8 +420,8 @@ const server = createServer(async (req, res) => {
       const day = query.get("day") ?? today;
       if (!validDay(day)) reject(400, "Укажите корректную дату.");
       const slots = adminSchedule(day, now);
-      const bookings = db.prepare("SELECT team, details, cancelled FROM bookings ORDER BY day DESC,start DESC LIMIT 200").all()
-        .map((entry) => ({ ...JSON.parse(entry.details), team: entry.team, cancelled: Boolean(entry.cancelled) }));
+      const bookings = db.prepare("SELECT team, details, cancelled, confirmed FROM bookings ORDER BY day DESC,start DESC LIMIT 200").all()
+        .map((entry) => ({ ...JSON.parse(entry.details), team: entry.team, cancelled: Boolean(entry.cancelled), confirmed: Boolean(entry.confirmed) }));
       const requests = db.prepare("SELECT details, cancelled, confirmed FROM manual_requests ORDER BY rowid DESC LIMIT 200").all()
         .map((entry) => ({ ...JSON.parse(entry.details), cancelled: Boolean(entry.cancelled), confirmed: Boolean(entry.confirmed) }));
       return send(res, 200, { today, tomorrow, day, slots, bookings: [...requests, ...bookings] });
@@ -430,10 +435,13 @@ const server = createServer(async (req, res) => {
     if (req.method === "POST" && path === "/api/admin/orders/confirm") {
       const { id } = await readBody(req);
       if (typeof id !== "string" || !id) reject(400, "Укажите номер заявки.");
-      // Подтверждение заявки фиксирует её статус. Окно бронируется только при записи на время.
-      const updated = db.prepare("UPDATE manual_requests SET confirmed=1 WHERE id=? AND cancelled=0").run(id);
-      if (!updated.changes) {
-        if (db.prepare("SELECT 1 FROM manual_requests WHERE id=?").get(id)) reject(409, "Заявка уже отменена.");
+      // Выбранное окно уже удерживается. Подтверждение меняет только статус.
+      const updated = db.prepare("UPDATE bookings SET confirmed=1 WHERE id=? AND cancelled=0").run(id).changes
+        || db.prepare("UPDATE manual_requests SET confirmed=1 WHERE id=? AND cancelled=0").run(id).changes;
+      if (!updated) {
+        if (db.prepare("SELECT 1 FROM bookings WHERE id=? UNION ALL SELECT 1 FROM manual_requests WHERE id=?").get(id, id)) {
+          reject(409, "Заявка уже отменена.");
+        }
         reject(404, "Заявка не найдена.");
       }
       return send(res, 200, { ok: true });

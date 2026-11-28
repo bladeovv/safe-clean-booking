@@ -185,7 +185,7 @@ function renderBookingDays(day, previousSlot) {
       : "На эту дату свободных окон нет. Выберите другую дату или оставьте заявку на подбор времени.");
   } else {
     manualRequest = false;
-    onlineSubmit.textContent = "Подтвердить запись";
+    onlineSubmit.textContent = "Отправить заявку";
     onlineSubmit.disabled = true;
     timeStatus.textContent = "Выберите время приезда.";
     for (const slot of day.slots) {
@@ -220,7 +220,7 @@ async function showAvailability({ background = false } = {}) {
     onlineStatus.textContent = "";
     displayedTotal = undefined;
     onlineSubmit.disabled = true;
-    onlineSubmit.textContent = "Подтвердить запись";
+    onlineSubmit.textContent = "Отправить заявку";
     manualRequest = false;
     selectedSlot = null;
     shownDate = day;
@@ -419,26 +419,31 @@ onlineForm.addEventListener("submit", async (event) => {
   }
   submitting = true;
   onlineSubmit.disabled = true;
-  onlineStatus.textContent = manualRequest ? "Отправляем заявку…" : "Подтверждаем запись…";
+  onlineStatus.textContent = "Отправляем заявку…";
   try {
     const receipt = await submitBooking(pendingBooking);
     scheduleUpdates?.postMessage("changed");
     const list = document.querySelector("#booking-receipt");
     list.replaceChildren();
     const acceptedRequest = receipt.mode === "manual";
+    const awaitingConfirmation = !acceptedRequest && receipt.confirmed === false;
     const reference = receipt.id.slice(0, 8);
     const channel = contactChannels[receipt.channel];
     const arrival = acceptedRequest ? "Время согласуем" : dayLabel(receipt.day) + " · " + receipt.arrival;
-    document.querySelector("#booking-confirmation-title").textContent = acceptedRequest ? "Заявка на подбор времени принята" : "Запись подтверждена";
+    document.querySelector("#booking-confirmation-title").textContent = acceptedRequest ? "Заявка на подбор времени принята"
+      : awaitingConfirmation ? "Заявка ожидает подтверждения" : "Запись подтверждена";
     document.querySelector("#booking-confirmation-note").textContent = acceptedRequest
       ? `Мы получили вашу заявку. При обращении назовите её номер ${reference}.`
-      : `Заявка принята, выбранное время закреплено за вами. При обращении назовите номер записи ${reference}.`;
+      : awaitingConfirmation
+        ? `Выбранное время зарезервировано до подтверждения менеджером. Номер заявки: ${reference}.`
+        : `Заявка принята, выбранное время закреплено за вами. При обращении назовите номер записи ${reference}.`;
     document.querySelector("#booking-next-contact").textContent = receipt.channel === "call"
       ? "Менеджер позвонит вам, чтобы уточнить детали."
       : `Менеджер напишет вам в ${channel}, чтобы уточнить детали.`;
     document.querySelector("#booking-next-arrival").textContent = acceptedRequest
       ? "Согласуем удобное время приезда бригады."
-      : `Бригада приедет в указанное время по Москве (${arrival}).`;
+      : awaitingConfirmation ? `Менеджер подтвердит выезд на выбранное время по Москве (${arrival}).`
+        : `Бригада приедет в указанное время по Москве (${arrival}).`;
     for (const [term, value] of [
       [acceptedRequest ? "Номер заявки" : "Номер записи", reference], ["Услуга", receipt.service],
       ["Приезд", arrival],

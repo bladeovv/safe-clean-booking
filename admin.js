@@ -128,7 +128,7 @@ function renderOrders(bookings) {
       ...row.extras, row.zone, row.address, row.name, row.phone, channelLabels[row.channel], money.format(row.total),
       row.custom && "Своя услуга: " + row.custom, row.comment && "Комментарий: " + row.comment,
     ].filter(Boolean).join(" · ");
-    const needsConfirmation = row.mode === "manual" && !row.confirmed;
+    const needsConfirmation = !row.confirmed;
     const status = row.cancelled ? { kind: "cancelled", label: "Отменена" }
       : needsConfirmation ? { kind: "new", label: "Новая" }
         : { kind: "confirmed", label: "Подтверждена" };
