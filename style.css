@@ -1,0 +1,1614 @@
+:root {
+  /* Палитра. При смене бренда начните с основных цветов и обновите связанные оттенки. */
+  --bg-main: #faf9f6;
+  --bg-secondary: #f1f5f3;
+  --bg-card: #ffffff;
+  --text-primary: #141e22;
+  --text-muted: #526066;
+  --accent: #0b6e68;
+  --accent-hover: #08524d;
+  --accent-gold: #c99649;
+  --accent-soft: #e3f1ee;
+  --border: #e2e8e5;
+  --border-hover: #81b2ad;
+  --on-accent: #ffffff;
+  --booking-bg: #113d39;
+  --booking-muted: #c7d9d4;
+  --booking-line: rgb(255 255 255 / 32%);
+  --booking-hover: rgb(255 255 255 / 12%);
+  --rating-bg: #fbf1df;
+  --overlay: rgb(20 30 34 / 55%);
+  --header-bg: rgb(250 249 246 / 96%);
+  --clear: transparent;
+
+  /* Типографика и форма. Размеры шрифтов заданы через rem для настроек браузера. */
+  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius-small: 0.625rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1.125rem;
+  --radius-panel: 1.75rem;
+  --radius-hero: 2rem;
+  --radius-pill: 100vmax;
+
+  /* Тени, размеры сетки и длительность отклика на действия. */
+  --shadow-card: 0 5px 20px rgb(20 30 34 / 4%);
+  --shadow-raised: 0 14px 32px rgb(11 110 104 / 10%);
+  --shadow-floating: 0 16px 42px rgb(20 30 34 / 13%);
+  --shine: inset 0 1px 0 rgb(255 255 255 / 20%);
+  --shadow-cta: 0 10px 24px -6px rgb(11 110 104 / 45%);
+  --container: 78rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(3.75rem, 7vw, 6.5rem);
+  --header-height: 5.125rem;
+  --transition: 180ms ease;
+}
+
+/* Базовые настройки. scroll-padding оставляет место под липкой шапкой при переходе по якорю. */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.25rem);
+}
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font: 400 1rem/1.6 var(--font-body);
+}
+body:has(dialog[open]) { overflow: hidden; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.12;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button, select, input { font: inherit; }
+button, select { cursor: pointer; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[hidden] { display: none !important; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.container {
+  width: min(calc(100% - 2 * var(--gutter)), var(--container));
+  margin-inline: auto;
+}
+.section { padding-block: var(--section-space); }
+.section-tinted { background: var(--bg-secondary); }
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Ссылка для клавиатурной навигации появляется при первом нажатии Tab. */
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: .75rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  padding: .65rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Общие кнопки. Одни и те же классы применяются к ссылкам и HTML-кнопкам. */
+.button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1.25rem;
+  border: 1.5px solid var(--clear);
+  border-radius: var(--radius-control);
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.button-small {
+  min-height: 2.625rem;
+  padding-inline: .925rem;
+  font-size: .8125rem;
+}
+.button-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shine);
+}
+.button-ghost {
+  border-color: var(--accent);
+  background: var(--clear);
+  color: var(--accent);
+}
+.button-light {
+  border-color: var(--booking-line);
+  background: var(--clear);
+  color: var(--on-accent);
+}
+.button-light:focus-visible { outline-color: var(--on-accent); }
+
+/* Применяем подъём только там, где доступно наведение мышью. */
+@media (hover: hover) {
+  .button-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: var(--shine), var(--shadow-cta);
+    transform: translateY(-2px);
+  }
+  .button-ghost:hover { background: var(--accent-soft); }
+  .button-light:hover { background: var(--booking-hover); }
+}
+.button:active { transform: scale(.98); }
+.icon-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--accent);
+}
+
+/* Шапка. Полупрозрачная подложка приглушает контент, который проходит под ней. */
+.site-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.125rem;
+}
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .75rem;
+  line-height: 1.15;
+}
+.brand-mark {
+  display: grid;
+  width: 2.625rem;
+  height: 2.625rem;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.brand-mark .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.brand-name {
+  display: block;
+  font: 800 1.35rem/1 var(--font-heading);
+  letter-spacing: -.045em;
+}
+.brand-name span { color: var(--accent); }
+.brand-caption {
+  display: block;
+  margin-top: .3rem;
+  color: var(--text-muted);
+  font-size: .65rem;
+}
+.header-nav, .header-actions, .header-phone {
+  display: flex;
+  align-items: center;
+}
+.header-nav {
+  gap: clamp(.8rem, 2vw, 2rem);
+  color: var(--text-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.header-nav a:hover, .header-phone:hover { color: var(--accent); }
+.header-actions { gap: clamp(.65rem, 1.4vw, 1.4rem); }
+.header-phone {
+  gap: .4rem;
+  white-space: nowrap;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.header-phone .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
+.menu-toggle, .menu-close, .nav-callback { display: none; }
+
+/* Первый экран. Фото занимает отдельную колонку, а рейтинг закреплён у его нижнего края. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.25rem, 5.4vw, 5.25rem);
+  padding-block: clamp(2.5rem, 5vw, 4.75rem) clamp(2.75rem, 5vw, 4rem);
+}
+.hero-content { min-width: 0; }
+.location {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-bottom: .9rem;
+  color: var(--text-muted);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.location .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .8rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.badge .icon {
+  width: .95rem;
+  height: .95rem;
+}
+.hero h1 {
+  margin-top: 1.2rem;
+  font-size: clamp(2.625rem, 4.25vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.045;
+  letter-spacing: -.06em;
+}
+.hero-content > p {
+  max-width: 30rem;
+  margin-top: 1.4rem;
+  color: var(--text-muted);
+  font-size: clamp(.975rem, 1.3vw, 1.125rem);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.85rem;
+}
+.hero-visual {
+  position: relative;
+  min-width: 0;
+}
+.hero-image {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* Смещаем кадр вниз, чтобы диван и столики были видны и на узком экране. */
+  object-position: center 58%;
+  border-radius: var(--radius-hero);
+  background: var(--accent-soft);
+}
+.rating-card {
+  position: absolute;
+  bottom: 1.5rem;
+  left: -1.375rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem 1.25rem .85rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-floating);
+}
+.rating-icon {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--rating-bg);
+  color: var(--accent-gold);
+}
+.rating-icon .icon {
+  fill: currentColor;
+  stroke-width: 1;
+}
+.rating-card strong {
+  display: block;
+  font: 800 1.35rem/1.1 var(--font-heading);
+}
+.rating-card div span {
+  display: block;
+  margin-top: .2rem;
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+
+/* Преимущества и услуги. minmax(0, 1fr) позволяет колонкам с длинным текстом сжиматься. */
+.benefits, .services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.benefits { padding-bottom: clamp(3.25rem, 6vw, 5.5rem); }
+.benefit, .service-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+@media (hover: hover) {
+  .benefit:hover, .service-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-raised);
+    transform: translateY(-4px);
+  }
+}
+.benefit { padding: 1.25rem; }
+.tile-icon {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.benefit:nth-child(3) .tile-icon {
+  background: var(--rating-bg);
+  color: var(--accent-gold);
+}
+.benefit h2 {
+  margin: .8rem 0 .35rem;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.benefit p {
+  color: var(--text-muted);
+  font-size: .8375rem;
+}
+
+/* Заголовки секций используют общую шкалу. Для портфолио статус расположен справа. */
+.section-heading { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.section-heading h2, .booking-copy h2 {
+  font-size: clamp(2rem, 4.1vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.section-heading p {
+  margin-top: .65rem;
+  color: var(--text-muted);
+}
+.heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .8rem 1rem;
+}
+.badge-neutral {
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+}
+
+/* Карточка услуги растягивается по высоте ряда. Блок с ценой держится внизу. */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.125rem, 1.9vw, 1.625rem);
+}
+.service-card h3 {
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.check-list {
+  display: grid;
+  gap: .6rem;
+  margin: 1rem 0 1.35rem;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+.check-list li {
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+/* Галочка рисуется двумя границами, чтобы наследовать цвет из палитры. */
+.check-list li::before {
+  position: absolute;
+  top: .45em;
+  left: .15rem;
+  width: .55rem;
+  height: .32rem;
+  border: solid var(--accent);
+  border-width: 0 0 2px 2px;
+  content: "";
+  transform: rotate(-45deg);
+}
+.service-bottom {
+  display: grid;
+  gap: .8rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.service-price {
+  font: 800 1.65rem/1.15 var(--font-heading);
+  letter-spacing: -.045em;
+}
+.service-price small {
+  color: var(--text-muted);
+  font: 500 .75rem/1 var(--font-body);
+  letter-spacing: normal;
+}
+.service-bottom .button { min-height: 2.8rem; }
+
+/* Портфолио. Обе версии изображения занимают одинаковый кадр при переключении. */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.case-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+.case-media { position: relative; }
+.case-media img {
+  aspect-ratio: 1.46;
+  object-fit: cover;
+  background: var(--accent-soft);
+}
+.comparison {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  display: flex;
+  gap: .15rem;
+  padding: .2rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-floating);
+}
+.comparison button {
+  min-width: 3.25rem;
+  min-height: 2.35rem;
+  padding: .3rem .7rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--clear);
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 700;
+  transition: background var(--transition), color var(--transition);
+}
+.comparison button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.comparison button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.case-body {
+  display: grid;
+  gap: .55rem;
+  padding: 1.125rem 1.25rem 1.4rem;
+}
+.case-meta {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--accent-hover);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.case-meta .icon {
+  width: .95rem;
+  height: .95rem;
+}
+.case-body h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.case-body > p:last-child {
+  color: var(--text-muted);
+  font-size: .875rem;
+}
+
+/* Прайс. Суммы выровнены по правому краю, чтобы их было легче сравнить. */
+.pricing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.price-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.75vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+.price-panel h3 {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.price-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+}
+.price-panel th, .price-panel td {
+  padding: .8rem .35rem;
+  border-bottom: 1px solid var(--border);
+}
+.price-panel th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.price-panel th:last-child, .price-panel td:last-child { padding-right: 0; }
+.price-panel td, .price-panel th:not(:first-child) { text-align: right; }
+.price-panel thead th {
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.price-panel tbody th { font-weight: 600; }
+.price-panel tbody td {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.price-panel small {
+  display: block;
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 400;
+}
+.price-panel tbody tr:last-child > *, .extras-list div:last-child { border-bottom: 0; }
+.extras-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .875rem;
+}
+.extras-list dd {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* Онлайн-запись. Тёмная панель объединяет описание и мессенджеры, белая выделяет поля. */
+.booking-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 4.25vw, 3.5rem);
+  border-radius: var(--radius-panel);
+  background: var(--booking-bg);
+  color: var(--on-accent);
+}
+.booking-copy h2 {
+  max-width: 11ch;
+  text-wrap: initial;
+}
+.booking-copy > p {
+  max-width: 25rem;
+  margin-top: 1rem;
+  color: var(--booking-muted);
+}
+.messenger-group { margin-top: 2rem; }
+.messenger-group p {
+  margin-bottom: .6rem;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.messenger-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+/* Общие поля обеих форм. Иконка в select не перехватывает нажатия. */
+.booking-form, .dialog-form {
+  display: grid;
+  gap: .9rem;
+}
+.booking-form {
+  padding: clamp(1rem, 2.7vw, 1.75rem);
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+.field {
+  display: grid;
+  min-width: 0;
+  gap: .28rem;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.field input, .field select {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: .9375rem;
+  font-weight: 400;
+}
+.field input::placeholder, .field select:invalid { color: var(--text-muted); }
+.select-wrap {
+  position: relative;
+  display: block;
+}
+.field select {
+  appearance: none;
+  padding-right: 2rem;
+  text-overflow: ellipsis;
+}
+.select-wrap .icon {
+  position: absolute;
+  top: 50%;
+  right: .7rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.form-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.form-submit { width: 100%; }
+.form-note {
+  color: var(--text-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+/* Скрываем только видимый кружок radio. Сам input сохраняет фокус и нативную валидацию. */
+.area-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.area-field legend {
+  margin-bottom: .3rem;
+  padding: 0;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.area-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.area-options label { position: relative; }
+.area-options input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.area-options span {
+  display: grid;
+  min-height: 2.65rem;
+  place-items: center;
+  padding: .2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.area-options input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+.area-options input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Частые вопросы. В новых браузерах высота нативного содержимого анимируется в обе стороны. */
+.faq-section { padding-top: 0; }
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: clamp(1rem, 5vw, 4.5rem);
+}
+.faq-layout .section-heading { margin: 0; }
+.faq-list { border-top: 1px solid var(--border); }
+.faq-list details { border-bottom: 1px solid var(--border); }
+.faq-list summary {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 0;
+  font: 800 1.0625rem/1.35 var(--font-heading);
+  cursor: pointer;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: transform var(--transition);
+}
+.faq-icon .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.faq-list details[open] .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-width: 60ch;
+  padding: 0 1rem 1.25rem 0;
+  color: var(--text-muted);
+  font-size: .9375rem;
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq-list { interpolate-size: allow-keywords; }
+  .faq-list details::details-content {
+    height: 0;
+    overflow: clip;
+    /* Дискретный переход сохраняет видимость текста до завершения сворачивания. */
+    transition: height 240ms ease, content-visibility 240ms allow-discrete;
+  }
+  .faq-list details[open]::details-content { height: auto; }
+}
+
+/* Подвал. Тонкая разделительная линия отделяет контактный ряд от пометки демо. */
+.site-footer {
+  padding: 2rem 0 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+.footer-contact a { font-weight: 700; }
+.footer-contact p, .footer-meta {
+  color: var(--text-muted);
+  font-size: .8125rem;
+}
+.footer-messengers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--accent-hover);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.footer-messengers a:hover { text-decoration: underline; }
+.footer-meta {
+  margin-top: 1.4rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Модальные окна. Внутреннее содержимое прокручивается, если клавиатура занимает часть экрана. */
+.dialog {
+  width: min(calc(100% - 2rem), 29rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-floating);
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+}
+.dialog[open] { animation: dialog-enter 200ms ease-out; }
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.dialog-content {
+  position: relative;
+  padding: clamp(1.25rem, 5vw, 2rem);
+}
+.dialog-close {
+  position: absolute;
+  top: .875rem;
+  right: .875rem;
+}
+.dialog h2 {
+  padding-right: 2.9rem;
+  font-size: clamp(1.55rem, 4.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+.dialog h2 + p {
+  margin-top: .65rem;
+  color: var(--text-muted);
+  font-size: .9rem;
+}
+.dialog-form { margin-top: 1.25rem; }
+.dialog-success .dialog-content {
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  padding-block: 2rem;
+  text-align: center;
+}
+.dialog-success h2 { padding: 0; }
+.dialog-success h2 + p { margin: 0; }
+.success-mark {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.success-mark .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 2;
+}
+
+/* Планшеты. Шапка освобождает место для основных действий, карточки переходят в два столбца. */
+@media (max-width: 68rem) {
+  .header-phone .icon { display: none; }
+  .header-actions { gap: .7rem; }
+  .services-grid, .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { gap: 2.25rem; }
+  .hero h1 { font-size: clamp(2.3rem, 4.75vw, 3.55rem); }
+}
+@media (max-width: 61rem) {
+  .header-inner { justify-content: start; }
+  .header-actions { margin-left: auto; }
+  .menu-toggle {
+    display: grid;
+    flex: none;
+  }
+  .menu-toggle[aria-expanded="true"] .menu-open { display: none; }
+  .menu-toggle[aria-expanded="true"] .menu-close { display: block; }
+
+  /* Скрытое меню исключает ссылки из Tab-порядка. После открытия они снова доступны. */
+  .header-nav {
+    position: absolute;
+    inset: 100% var(--gutter) auto;
+    display: none;
+    align-items: stretch;
+    gap: .1rem;
+    padding: .55rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-floating);
+  }
+  .header-nav.is-open { display: grid; }
+  .header-nav a {
+    padding: .75rem .85rem;
+    border-radius: var(--radius-small);
+  }
+  .header-nav a:hover { background: var(--accent-soft); }
+}
+@media (max-width: 49rem) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.7rem;
+  }
+  .hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2.35rem, 6.7vw, 3.6rem);
+  }
+  .hero-visual { max-width: 38rem; }
+  .hero-image { aspect-ratio: 1.24; }
+  .rating-card {
+    bottom: .75rem;
+    left: .75rem;
+  }
+  .portfolio-grid, .pricing-layout, .booking-panel, .faq-layout { grid-template-columns: 1fr; }
+  .case-media img { aspect-ratio: 1.65; }
+  .booking-copy h2 { max-width: 16ch; }
+  .faq-layout { gap: 1.25rem; }
+}
+
+/* Когда места в шапке мало, заказ звонка остаётся доступен через меню. */
+@media (max-width: 42rem) {
+  .header-actions > .button { display: none; }
+  .nav-callback {
+    display: inline-flex;
+    margin: .25rem;
+  }
+}
+
+/* Смартфоны от 360px. Укорачиваем шапку и освобождаем место для длинных цен и подписей. */
+@media (max-width: 34rem) {
+  :root {
+    --header-height: 4.25rem;
+    --radius-hero: 1.375rem;
+  }
+  .header-inner { gap: .5rem; }
+  .header-phone { font-size: .75rem; }
+  .brand { gap: .45rem; }
+  .brand-mark {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .brand-mark .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .brand-name { font-size: 1.1rem; }
+  .brand-caption { font-size: .56rem; }
+  .menu-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .hero { padding-top: 1.8rem; }
+  .hero h1 { margin-top: .95rem; }
+  .hero-content > p { margin-top: 1rem; }
+  .hero-actions {
+    display: grid;
+    margin-top: 1.25rem;
+    gap: .55rem;
+  }
+  .benefits { gap: .55rem; }
+  .benefit { padding: .8rem; }
+  .benefit h2 { font-size: .9375rem; }
+  .benefit p { font-size: .775rem; }
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: .75rem;
+  }
+  .pricing-layout { gap: .8rem; }
+  .price-panel table { font-size: .75rem; }
+  .price-panel thead th, .price-panel small { font-size: .625rem; }
+  .price-panel th, .price-panel td { padding-inline: .25rem; }
+  .form-columns { grid-template-columns: 1fr; }
+  .footer-main {
+    display: grid;
+    gap: 1rem;
+  }
+}
+@media (max-width: 27rem) {
+  .header-phone { font-size: .6875rem; }
+  .header-inner .brand-caption { max-width: 7rem; }
+}
+
+/* Системная настройка уменьшенного движения отключает прокрутку и анимации. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .faq-list details::details-content { transition: none; }
+}
+
+/* Калькулятор. На широком экране параметры и итог видны рядом. */
+.calculator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.calculator-form,
+.calculator-result,
+.quick-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.calculator-form select {
+  appearance: auto;
+  padding-right: .75rem;
+}
+
+.calculator-result h3 {
+  margin: 0;
+}
+
+.calculator-total {
+  font: 800 clamp(1.65rem, 4vw, 2.75rem)/1.1 var(--font-heading);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.calculator-extras {
+  display: grid;
+  gap: .4rem;
+}
+
+.calculator-extras label {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.calculator-extras input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.calculator-breakdown dd {
+  text-align: right;
+  white-space: normal;
+}
+
+.button:disabled {
+  opacity: .55;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Быстрая запись. Чипсы используют нативные радиоэлементы и общий стиль фокуса. */
+.quick-booking {
+  margin-inline: auto;
+  background: var(--bg-card);
+}
+
+.quick-form input[type="tel"],
+.quick-form input[type="text"],
+.calculator-form input,
+.calculator-form select {
+  font-size: 1rem;
+}
+
+.booking-chips,
+.booking-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.booking-chips label {
+  position: relative;
+}
+
+.booking-chips input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.booking-chips span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: .8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.booking-chips input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.booking-chips input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.attached-estimate {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  padding: .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: .875rem;
+}
+
+.booking-success {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding-block: 1rem;
+}
+
+/* Подтверждение и детали записи складываются в одну колонку на телефоне. */
+.booking-success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  width: 100%;
+  padding: clamp(.85rem, 2vw, 1.4rem);
+  border-radius: var(--radius-card);
+  background: var(--accent-soft);
+}
+
+.booking-success-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.booking-success-banner h3 {
+  color: var(--accent-hover);
+  margin-bottom: .25rem;
+}
+
+.booking-success-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.booking-next {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-main);
+}
+
+.booking-next h4 { margin: 0; }
+
+.booking-next ul {
+  display: grid;
+  gap: .55rem;
+  margin: .55rem 0 0;
+  padding-inline-start: 1.1rem;
+}
+
+.booking-next li::marker { color: var(--accent); }
+
+@media (max-width: 49rem) {
+  .calculator-layout,
+  .booking-success-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Допуслуги. Цена отделена от названия, а всю карточку можно нажать. */
+.calculator-extras label {
+  min-width: 0;
+  padding-block: .6rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.calculator-extras label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.calculator-extras strong {
+  display: block;
+  margin-top: .12rem;
+  color: var(--accent-hover);
+  font-size: .8125rem;
+}
+
+.calculator-custom-toggle {
+  margin-top: .65rem;
+  background: var(--bg-card);
+}
+
+.calculator-custom-field {
+  margin-top: .65rem;
+}
+
+.calculator-custom-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.attached-estimate [data-estimate-details] {
+  overflow-wrap: anywhere;
+}
+
+.price-extras > div {
+  gap: .65rem;
+}
+
+@media (hover: hover) {
+  .calculator-extras label:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* Два столбца только там, где хватает места для длинных названий. */
+@media (min-width: 70rem), (min-width: 36rem) and (max-width: 49rem) {
+  .calculator-extras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* В широком ряду обе карточки имеют общую высоту. Таблица заполняет свободное место. */
+@media (min-width: 68rem) {
+  .pricing-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .apartment-price-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .apartment-price-panel table {
+    flex: 1;
+  }
+}
+
+/* В прайсе два столбца по четыре позиции с общими линиями строк. */
+.price-extras,
+.price-extras-headings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.price-extras {
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+}
+
+.price-extras-headings > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.price-extras > div:nth-child(4) {
+  border-bottom: 0;
+}
+
+/* Фиксированная колонка удерживает «от» и суммы на одних вертикалях. */
+.price-extras > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.125em;
+}
+
+.price-extras dd {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-extras dd > span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 38rem) {
+  .price-extras > div {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: .35rem;
+  }
+
+  .price-extras dd {
+    width: min(100%, 6.125em);
+    justify-self: end;
+  }
+}
+
+.schedule-days {
+  margin-block: .6rem;
+}
+
+.booking-chips input:disabled + span {
+  color: var(--text-muted);
+  background: var(--bg-secondary);
+  cursor: default;
+}
+
+#booking-receipt {
+  width: 100%;
+}
+
+#booking-receipt dd {
+  white-space: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.admin-orders {
+  margin-top: 1.25rem;
+}
+
+.admin-list {
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list li {
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+/* Сводка стоит рядом с формой на широком экране и перед полями на телефоне. */
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .68fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.booking-summary {
+  grid-column: 2;
+  grid-row: 1;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-main);
+  min-width: 0;
+}
+
+.booking-summary h3 {
+  margin-bottom: .4rem;
+}
+
+.booking-summary .extras-list > div {
+  gap: .65rem;
+  padding-block: .5rem;
+}
+
+.booking-summary dd {
+  min-width: 0;
+  white-space: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.booking-summary .form-note {
+  margin-top: .65rem;
+}
+
+.booking-inputs {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.booking-comment textarea {
+  width: 100%;
+  padding: .65rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+#online-booking-form .booking-chips label,
+#online-booking-form .booking-chips label span {
+  min-height: 44px;
+}
+
+@media (max-width: 49rem) {
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-summary,
+  .booking-inputs {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Поле даты и сетка окон занимают всю ширину формы. */
+.booking-date-field,
+.booking-date-field input {
+  min-width: 0;
+  width: 100%;
+}
+
+#booking-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6rem), 1fr));
+  gap: .75rem;
+}
+
+#booking-times:not(:empty) {
+  margin-block-start: .75rem;
+}
+
+#booking-times label > span {
+  justify-content: center;
+  min-height: 3rem;
+  font-size: .95rem;
+}
+
+@media (hover: hover) {
+  #booking-times label:hover input:not(:checked) + span {
+    border-color: var(--accent);
+    background: var(--bg-secondary);
+  }
+}
+
+/* Действия и статусы админки переносятся на узких экранах. */
+.admin-date-tools,
+.admin-actions,
+.admin-orders-heading,
+.admin-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+}
+
+.admin-orders-heading {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-copy {
+  margin-block-start: 1.25rem;
+}
+
+.admin-copy .field {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.admin-status-badge {
+  display: inline-block;
+  margin-inline-start: .5rem;
+  padding: .2rem .55rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-secondary);
+  color: var(--accent);
+  font-size: .8rem;
+}
+
+.admin-status-badge[data-status="confirmed"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.admin-status-badge[data-status="cancelled"] {
+  color: var(--text-muted);
+}
+
+.admin-danger {
+  border-style: dashed;
+}
+
+.admin-date-tools {
+  margin-bottom: .75rem;
+}
+
+.admin-date-tools [aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg-card);
+}
+
+.admin-schedule #admin-status {
+  min-height: 1.4em;
+  margin-bottom: 1rem;
+}
+
+.admin-schedule .admin-actions .button {
+  min-height: 44px;
+}

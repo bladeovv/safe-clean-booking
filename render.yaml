@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: safe-clean
+    runtime: node
+    plan: free
+    buildCommand: node --check server.cjs
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true

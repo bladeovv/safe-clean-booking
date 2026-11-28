@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расписание выездов — Safe Clean</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main class="container section admin-schedule">
+    <div class="section-heading">
+      <h1>Расписание выездов</h1>
+      <p>Safe Clean · время Москвы</p>
+    </div>
+
+    <!-- Одна дата задаёт список окон и дату добавления. -->
+    <div class="admin-date-tools">
+      <button class="button button-ghost" type="button" id="admin-today">Сегодня</button>
+      <button class="button button-ghost" type="button" id="admin-tomorrow">Завтра</button>
+      <label class="field">Дата расписания<input type="date" id="admin-day" required></label>
+    </div>
+    <p role="status" id="admin-status" class="form-note"></p>
+
+    <div class="calculator-layout">
+      <section class="price-panel">
+        <h2>Добавить окно</h2>
+        <form id="slot-form" class="dialog-form">
+          <fieldset class="area-field">
+            <legend>Время начала</legend>
+            <div class="admin-actions" id="slot-presets">
+              <button class="button button-ghost button-small" type="button" value="09:00">09:00</button>
+              <button class="button button-ghost button-small" type="button" value="12:00">12:00</button>
+              <button class="button button-ghost button-small" type="button" value="13:00">13:00</button>
+              <button class="button button-ghost button-small" type="button" value="16:00">16:00</button>
+              <button class="button button-ghost button-small" type="button" value="20:00">20:00</button>
+            </div>
+          </fieldset>
+          <div class="form-columns">
+            <label class="field">Время приезда<input type="time" name="start" min="08:00" max="20:00" required></label>
+          </div>
+          <label class="field">Количество бригад<input type="number" name="capacity" min="1" max="20" value="1" required></label>
+          <button class="button button-primary" type="submit">Добавить окно</button>
+        </form>
+      </section>
+
+      <section class="price-panel">
+        <h2 id="admin-slots-title">Окна приезда</h2>
+        <p class="form-note">Клиенту показываются окна, в которые бригада успеет выполнить выбранную уборку.</p>
+        <ul id="admin-slots" class="admin-list"></ul>
+        <form id="copy-slots-form" class="admin-copy">
+          <label class="field">Скопировать окна выбранного дня на дату<input type="date" name="targetDay" required></label>
+          <button class="button button-ghost" type="submit">Скопировать окна</button>
+        </form>
+      </section>
+    </div>
+
+    <section class="price-panel admin-orders">
+      <div class="admin-orders-heading">
+        <h2>Заказы и заявки</h2>
+        <button class="button button-ghost button-small admin-danger" type="button" id="delete-all-orders" disabled>Удалить все заявки</button>
+      </div>
+      <ul id="admin-bookings" class="admin-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

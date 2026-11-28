@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <!-- Метаданные страницы и шрифты. Системные шрифты подхватятся, если Google Fonts недоступен. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Safe Clean — бережная уборка квартир и химчистка мягкой мебели в Москве. Услуги, цены и онлайн-запись.">
+  <meta name="theme-color" content="#FAF9F6">
+  <title>Safe Clean — бережная химчистка и клининг в Москве</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- Значок вкладки повторяет искру из логотипа. При смене бренда замените его здесь. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230B6E68'/%3E%3Cpath d='M18 8c0 7-3 10-10 10 7 0 10 3 10 10 0-7 3-10 10-10-7 0-10-3-10-10Z M29 25v8m-4-4h8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./pricing.js" defer></script>
+  <script src="./script.js" defer></script>
+  <script src="./booking.js" defer></script>
+</head>
+<body id="top">
+  <!-- Библиотека контурных иконок. Символы переиспользуются через use и наследуют цвет текста. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3c0 5-2 7-7 7 5 0 7 2 7 7 0-5 2-7 7-7-5 0-7-2-7-7Z"/><path d="M18.5 14v7m-3.5-3.5h7"/></symbol>
+    <!-- Монограмма SF и искра. Сплошные контуры читаются в небольшом значке. -->
+    <symbol id="i-brand-sf" viewBox="0 0 24 24">
+      <g fill="currentColor" stroke="none">
+        <path d="M7.1 4.5c2.1 0 3.7.7 4.7 2l-1.7 1.4a3.8 3.8 0 0 0-3-1.3c-1.3 0-2.1.6-2.1 1.5 0 .9.9 1.3 2.8 1.9 2.6.8 4.1 1.8 4.1 4 0 2.4-2 4-4.9 4a6.6 6.6 0 0 1-5.1-2.3l1.7-1.5a4.5 4.5 0 0 0 3.5 1.7c1.5 0 2.4-.6 2.4-1.6 0-.9-.8-1.4-2.8-2C4.2 11.6 2.6 10.6 2.6 8.3c0-2.3 1.9-3.8 4.5-3.8Z"/>
+        <path d="M13.3 4.7h8.3v2.2h-5.9V10h4.8v2.1h-4.8v5.7h-2.4Z"/>
+        <path d="M20.1 13.9c.3 1.9 1 2.6 2.8 2.9-1.8.3-2.5 1-2.8 2.9-.3-1.9-1-2.6-2.8-2.9 1.8-.3 2.5-1 2.8-2.9Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.5 3.5h-3C3 3.5 3 5 3 6c0 8 7 15 15 15 1 0 2.5 0 2.5-1.5v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 15c0-7 5-10 16-11-1 11-4 16-11 16-3 0-5-2-5-5Zm0 5 9-9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6m-6 4h4"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M5 18h14l-2-6H7l-2 6Zm5-6V4h4v8M5 21h14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M6 9v11h12V9m-8 11v-6h4v6"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 12V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M4 17v2m16-2v2M3 12a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v5H3v-5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1L12 2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <!-- Липкая шапка. На узком экране кнопка раскрывает тот же список ссылок. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Safe Clean — на главную">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand-sf"/></svg></span>
+        <span><span class="brand-name">Safe Clean<span>.</span></span><span class="brand-caption">Бережная химчистка и клининг</span></span>
+      </a>
+      <nav class="header-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">До / После</a>
+        <a href="#prices">Цены</a>
+        <a href="#faq">Вопросы</a>
+        <button class="button button-ghost button-small nav-callback" type="button" data-booking="quick">Быстрая запись</button>
+      </nav>
+      <div class="header-actions">
+        <!-- При адаптации обновите href и подпись телефона также в подвале. -->
+        <a class="header-phone" href="tel:+70000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (000) 000-00-00</a>
+        <button class="button button-ghost button-small" type="button" data-booking="quick">Быстрая запись</button>
+      </div>
+      <button class="icon-button menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню">
+        <svg class="icon menu-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon menu-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <!-- Первый экран. Фото и карточка рейтинга образуют независимую от текста композицию. -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Москва</div>
+        <div class="badge"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Работаем по договору • Оплата после проверки</div>
+        <h1 id="hero-title">Экспертная уборка квартир и химчистка с гарантией сохранности поверхностей</h1>
+        <p>Приезжаем со своим оборудованием и безопасными гипоаллергенными средствами. Можем выехать в день обращения.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#calculator">Рассчитать стоимость</a>
+          <button class="button button-ghost" type="button" data-booking="quick">Быстрая запись</button>
+          <a class="button button-ghost" href="#prices">Смотреть прайс-лист</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-image" src="./images/hero-living-room.jpg" alt="Светлая гостиная с серым диваном и двумя деревянными столиками" width="1200" height="1800" fetchpriority="high">
+        <div class="rating-card" aria-label="Рейтинг 4.9 на основе более 120 уборок">
+          <span class="rating-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <div><strong>4.9</strong><span>на основе 120+ уборок</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- Преимущества. На широком экране четыре карточки стоят в одном ряду. -->
+    <section class="benefits container" aria-label="Преимущества Safe Clean">
+      <article class="benefit">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span>
+        <h2>Своя техника</h2>
+        <p>Kärcher и профессиональный инвентарь для разных поверхностей.</p>
+      </article>
+      <article class="benefit">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+        <h2>Безопасные средства</h2>
+        <p>Сертифицированная химия для дома с детьми и животными.</p>
+      </article>
+      <article class="benefit">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <h2>Оплата после приёмки</h2>
+        <p>Сначала вы проверяете результат. Затем оплачиваете 100% стоимости.</p>
+      </article>
+      <article class="benefit">
+        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+        <h2>Фиксированная цена</h2>
+        <p>Согласуем стоимость до начала уборки, без скрытых доплат.</p>
+      </article>
+    </section>
+    <!-- Услуги. Значение data-service совпадает с value соответствующей опции онлайн-формы. -->
+    <section class="section section-tinted" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="services-title">Услуги и химчистка</h2>
+          <p>От регулярной уборки до чистки мебели и наведения порядка после ремонта.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+            <h3>Поддерживающая уборка</h3>
+            <ul class="check-list">
+              <li>Убираем пыль и моем полы</li>
+              <li>Очищаем кухонные поверхности</li>
+              <li>Моем сантехнику и зеркала</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 2 900 ₽</p>
+              <button class="button button-ghost" type="button" data-service="regular">Выбрать услугу</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+            <h3>Генеральная уборка</h3>
+            <ul class="check-list">
+              <li>Вымываем плинтусы и двери</li>
+              <li>Удаляем жир и известковый налёт</li>
+              <li>Убираем за мебелью в доступных местах</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 5 500 ₽</p>
+              <button class="button button-ghost" type="button" data-service="deep">Выбрать услугу</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span>
+            <h3>Уборка после ремонта</h3>
+            <ul class="check-list">
+              <li>Собираем мелкую строительную пыль</li>
+              <li>Очищаем рамы и подоконники</li>
+              <li>Удаляем следы затирки с плитки</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 7 900 ₽</p>
+              <button class="button button-ghost" type="button" data-service="renovation">Выбрать услугу</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg></span>
+            <h3>Химчистка мебели и матрасов</h3>
+            <ul class="check-list">
+              <li>Подбираем состав под тип ткани</li>
+              <li>Обрабатываем пятна и загрязнения</li>
+              <li>Промываем обивку экстрактором</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 1 500 ₽</p>
+              <button class="button button-ghost" type="button" data-service="upholstery">Выбрать услугу</button>
+            </div>
+          </article>
+          <!-- Дополнительные услуги занимают следующий ряд на широком экране. -->
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-window"/></svg></span>
+            <h3>Мойка окон</h3>
+            <ul class="check-list">
+              <li>Моем стёкла с доступных сторон</li>
+              <li>Очищаем рамы и подоконники</li>
+              <li>Вытираем стёкла без разводов</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 500 ₽ <small>за створку</small></p>
+              <button class="button button-ghost" type="button" data-service="windows">Выбрать услугу</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg></span>
+            <h3>Химчистка ковров</h3>
+            <ul class="check-list">
+              <li>Подбираем способ чистки по типу ворса</li>
+              <li>Удаляем пыль и обрабатываем пятна</li>
+              <li>Чистим ворс и даём рекомендации по сушке</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 350 ₽ <small>за м²</small></p>
+              <button class="button button-ghost" type="button" data-service="carpets">Выбрать услугу</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+            <h3>Уборка после переезда</h3>
+            <ul class="check-list">
+              <li>Убираем пыль с полок и плинтусов</li>
+              <li>Моем полы и пустые шкафы внутри</li>
+              <li>Очищаем кухню и сантехнику</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 5 200 ₽</p>
+              <button class="button button-ghost" type="button" data-service="move">Выбрать услугу</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+            <h3>Глубокая уборка кухни</h3>
+            <ul class="check-list">
+              <li>Убираем жир с плиты, фартука и вытяжки снаружи</li>
+              <li>Моем столешницу и фасады</li>
+              <li>Очищаем мойку и смеситель</li>
+            </ul>
+            <div class="service-bottom">
+              <p class="service-price"><small>от</small> 2 500 ₽</p>
+              <button class="button button-ghost" type="button" data-service="kitchen">Выбрать услугу</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Портфолио. Фото «до» и «после» лежат отдельными файлами, чтобы их было легко заменить. -->
+    <section class="section container" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-heading heading-row">
+        <div><h2 id="portfolio-title">До / После</h2>
+        <p>Переключите фото, чтобы рассмотреть разницу.</p></div>
+        <span class="badge badge-neutral">Демонстрационные примеры</span>
+      </div>
+      <div class="portfolio-grid">
+        <article class="case-card" aria-labelledby="case-apartment-title">
+          <figure class="case-media">
+            <img id="case-apartment-photo" src="./images/apartment-after-v3.jpg"
+              data-after="./images/apartment-after-v3.jpg"
+              data-before="./images/apartment-before-v3.jpg"
+              data-after-alt="Гостиная после уборки с чистым диваном, столом и окном"
+              data-before-alt="Гостиная до уборки с пятнами на диване и следами чая на столе"
+              alt="Гостиная после уборки с чистым диваном, столом и окном"
+              width="960" height="640" loading="lazy">
+            <div class="comparison" role="group" aria-label="Фото гостиной"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-apartment-photo">До</button>
+            <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-apartment-photo">После</button></div>
+          </figure>
+          <div class="case-body">
+            <p class="case-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 5 часов</p>
+            <h3 id="case-apartment-title">Генеральная уборка квартиры, 64 м²</h3>
+            <p>Удалили пятна с обивки и столика, вымыли пол и стёкла.</p>
+          </div>
+        </article>
+        <article class="case-card" aria-labelledby="case-sofa-title">
+          <figure class="case-media">
+            <img id="case-sofa-photo" src="./images/sofa-after-v2.jpg"
+              data-after="./images/sofa-after-v2.jpg"
+              data-before="./images/sofa-before-v2.jpg"
+              data-after-alt="Светлый угловой диван после химчистки"
+              data-before-alt="Пятна на сиденье углового дивана до химчистки"
+              alt="Светлый угловой диван после химчистки"
+              width="960" height="640" loading="lazy">
+            <div class="comparison" role="group" aria-label="Фото дивана"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-sofa-photo">До</button>
+            <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-sofa-photo">После</button></div>
+          </figure>
+          <div class="case-body">
+            <p class="case-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 2 часа</p>
+            <h3 id="case-sofa-title">Химчистка углового дивана</h3>
+            <p>Убрали пятна из фактурной обивки и освежили ткань на всех секциях.</p>
+          </div>
+        </article>
+        <article class="case-card" aria-labelledby="case-renovation-title">
+          <figure class="case-media">
+            <img id="case-renovation-photo" src="./images/renovation-after-v2.jpg"
+              data-after="./images/renovation-after-v2.jpg"
+              data-before="./images/renovation-before-v2.jpg"
+              data-after-alt="Светлая кухня после уборки по завершении ремонта"
+              data-before-alt="Строительная пыль и защитная бумага на кухне до уборки"
+              alt="Светлая кухня после уборки по завершении ремонта"
+              width="960" height="640" loading="lazy">
+            <div class="comparison" role="group" aria-label="Фото кухни"><button type="button" data-photo="before" aria-pressed="false" aria-controls="case-renovation-photo">До</button>
+            <button type="button" data-photo="after" aria-pressed="true" aria-controls="case-renovation-photo">После</button></div>
+          </figure>
+          <div class="case-body">
+            <p class="case-meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 7 часов</p>
+            <h3 id="case-renovation-title">Уборка после ремонта, 85 м²</h3>
+            <p>Собрали строительную пыль и очистили фасады, рамы и полы.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- Прайс-лист. Семантическая таблица сохраняется и на мобильном экране. -->
+    <section class="section section-tinted" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="prices-title">Прозрачные цены</h2>
+        <p>Стоимость зависит от площади и состояния квартиры. Сумму согласуем до выезда.</p></div>
+        <div class="pricing-layout">
+          <div class="price-panel apartment-price-panel">
+            <h3 id="apartment-prices">Уборка квартир</h3>
+            <table aria-labelledby="apartment-prices">
+              <thead><tr><th scope="col">Квартира</th><th scope="col">Поддерживающая</th><th scope="col">Генеральная</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1-комнатная <small>до 40 м²</small></th><td>от 2 900 ₽</td><td>от 5 500 ₽</td></tr>
+                <tr><th scope="row">2-комнатная <small>41–70 м²</small></th><td>от 3 900 ₽</td><td>от 6 900 ₽</td></tr>
+                <tr><th scope="row">3-комнатная <small>71–100 м²</small></th><td>от 4 900 ₽</td><td>от 8 500 ₽</td></tr>
+                <tr><th scope="row">4-комнатная <small>101–130 м²</small></th><td>от 6 200 ₽</td><td>от 11 500 ₽</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="price-panel">
+            <h3>Дополнительные услуги</h3>
+            <div class="price-extras-headings" aria-hidden="true">
+              <div><span>Услуга</span><span>Цена</span></div>
+              <div><span>Услуга</span><span>Цена</span></div>
+            </div>
+            <dl class="extras-list price-extras">
+              <div><dt>Мытьё окна <small>за створку</small></dt><dd><span>от</span> <span>500 ₽</span></dd></div>
+              <div><dt>Мойка духовки</dt><dd><span>от</span> <span>800 ₽</span></dd></div>
+              <div><dt>Мойка холодильника</dt><dd><span>от</span> <span>700 ₽</span></dd></div>
+              <div><dt>Уборка балкона</dt><dd><span>от</span> <span>1 000 ₽</span></dd></div>
+              <div><dt>Мойка микроволновки <small>внутри, 1 шт.</small></dt><dd><span>от</span> <span>500 ₽</span></dd></div>
+              <div><dt>Мойка вытяжки <small>внутри, 1 шт.</small></dt><dd><span>от</span> <span>800 ₽</span></dd></div>
+              <div><dt>Мойка кухонных шкафов</dt><dd><span>от</span> <span>1 500 ₽</span></dd></div>
+              <div><dt>Мойка люстры <small>1 шт.</small></dt><dd><span>от</span> <span>1 000 ₽</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Калькулятор обновляет стоимость без ввода контактных данных. -->
+    <section class="section section-tinted" id="calculator" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="calculator-title" tabindex="-1">Калькулятор стоимости</h2>
+          <p>Выберите услугу, объём работ и район выезда.</p>
+        </div>
+        <div class="calculator-layout">
+          <form class="price-panel calculator-form" id="calculator-form">
+            <label class="field">Услуга<select name="service" required></select></label>
+            <div class="form-columns">
+              <label class="field"><span id="quantity-label">Площадь, м²</span><input name="quantity" type="number" inputmode="numeric" min="1" max="500" step="1" required></label>
+              <label class="field">Зона выезда<select name="zone" required></select></label>
+            </div>
+            <fieldset class="area-field">
+              <legend>Дополнительные услуги</legend>
+              <div class="calculator-extras" id="calculator-extras"></div>
+              <button class="button button-ghost form-submit calculator-custom-toggle" id="calculator-custom-toggle" type="button" aria-expanded="false" aria-controls="calculator-custom-field" disabled>Добавить свою услугу</button>
+              <div class="field calculator-custom-field" id="calculator-custom-field" hidden>
+                <label for="custom-service-description">Опишите услугу</label>
+                <textarea id="custom-service-description" name="customService" rows="3" maxlength="240" placeholder="Например, помыть витрину изнутри" aria-describedby="custom-service-note"></textarea>
+                <p class="form-note" id="custom-service-note">Стоимость этой услуги рассчитаем отдельно и согласуем с вами с учётом объёма работ.</p>
+              </div>
+            </fieldset>
+          </form>
+          <div class="price-panel calculator-result">
+            <h3>Ориентир по стоимости</h3>
+            <p class="calculator-total" id="calculator-total" role="status" aria-atomic="true"></p>
+            <p id="calculator-tariff" class="form-note"></p>
+            <dl class="extras-list calculator-breakdown" id="calculator-breakdown"></dl>
+            <p class="form-note">Расчёт предварительный. Точную цену согласуем до начала работ.</p>
+            <button class="button button-primary form-submit" type="button" data-booking="calculated" disabled>Записаться с этим расчётом</button>
+          </div>
+        </div>
+        <noscript><p>Для расчёта стоимости включите JavaScript в браузере.</p></noscript>
+      </div>
+    </section>
+    <!-- Единая форма бронирования и сводка заказа. -->
+    <section class="section container" id="booking" aria-labelledby="booking-title">
+      <div class="price-panel quick-booking">
+        <div class="section-heading">
+          <h2 id="booking-title" tabindex="-1">Быстрая запись</h2>
+          <p id="booking-intro">Выберите свободный интервал приезда и подтвердите запись на сайте.</p>
+        </div>
+        <form class="booking-layout" id="online-booking-form">
+          <aside class="booking-summary" aria-labelledby="booking-summary-title">
+            <h3 id="booking-summary-title">Ваш расчёт</h3>
+            <dl id="online-quote" class="extras-list" aria-live="polite"></dl>
+            <p class="form-note">Расчёт предварительный. Стоимость согласуем и зафиксируем до начала работ.</p>
+          </aside>
+          <div class="quick-form booking-inputs">
+            <div class="form-columns">
+              <label class="field">Услуга<select name="service" required></select></label>
+              <label class="field"><span id="booking-quantity-label">Объём работ</span><input type="number" name="quantity" min="1" required></label>
+              <label class="field">Зона выезда<select name="zone" required></select></label>
+              <label class="field">Адрес выезда<input name="address" maxlength="250" autocomplete="street-address" placeholder="Улица, дом, квартира или подъезд" required></label>
+            </div>
+            <fieldset class="area-field">
+              <legend>Дата и интервал приезда · время Москвы</legend>
+              <label class="field booking-date-field">Дата приезда<input type="date" id="booking-date" required></label>
+              <div class="booking-chips" id="booking-times"></div>
+            </fieldset>
+            <div class="form-columns">
+              <label class="field">Ваше имя<input name="name" maxlength="80" autocomplete="name" required></label>
+              <label class="field">Телефон<input type="tel" inputmode="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
+            </div>
+            <label class="field booking-comment">Комментарий <span class="form-note">Необязательно</span><textarea name="comment" rows="3" maxlength="500" placeholder="Домофон, парковка, особенности уборки или животные"></textarea></label>
+            <fieldset class="area-field">
+              <legend>Как с вами связаться при необходимости?</legend>
+              <div class="booking-chips">
+                <label><input type="radio" name="channel" value="call" checked><span>Телефон</span></label>
+                <label><input type="radio" name="channel" value="telegram"><span>Telegram</span></label>
+                <label><input type="radio" name="channel" value="whatsapp"><span>WhatsApp</span></label>
+                <label><input type="radio" name="channel" value="max"><span>MAX</span></label>
+              </div>
+            </fieldset>
+            <p role="status" id="booking-status" class="form-note"></p>
+            <button class="button button-primary form-submit" type="submit" disabled>Подтвердить запись</button>
+          </div>
+        </form>
+        <section id="online-confirmation" class="booking-success" hidden tabindex="-1" aria-labelledby="booking-confirmation-title">
+          <div class="booking-success-banner">
+            <span class="booking-success-mark" aria-hidden="true">✓</span>
+            <div>
+              <h3 id="booking-confirmation-title">Запись подтверждена</h3>
+              <p id="booking-confirmation-note"></p>
+            </div>
+          </div>
+          <div class="booking-success-details">
+            <dl id="booking-receipt" class="extras-list"></dl>
+            <div class="booking-next">
+              <h4>Что дальше</h4>
+              <ul>
+                <li id="booking-next-contact"></li>
+                <li id="booking-next-arrival"></li>
+                <li>Согласуем стоимость и зафиксируем её до начала работ.</li>
+              </ul>
+            </div>
+          </div>
+          <button class="button button-ghost" id="booking-again" type="button">Записаться ещё раз</button>
+        </section>
+      </div>
+    </section>
+    <!-- Частые вопросы. Нативный details сохраняет раскрытие даже при отключённом JavaScript. -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="section-heading"><h2 id="faq-title">Частые вопросы</h2></div>
+        <div class="faq-list">
+          <details name="questions">
+            <summary>Какими средствами вы пользуетесь?<span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer">
+              <p>Привозим сертифицированные гипоаллергенные средства и подбираем их под материал. Если у вас есть аллергия на конкретный компонент, предупредите нас заранее.</p>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>Нужно ли быть дома во время уборки?<span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer">
+              <p>Можете встретить команду, показать квартиру и вернуться к приёмке. Время окончания согласуем заранее.</p>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>Сколько мастеров приедет?<span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer">
+              <p>Обычно приезжают один или два мастера. Для больших квартир и уборки после ремонта состав команды согласуем по объёму работ.</p>
+            </div>
+          </details>
+          <details name="questions">
+            <summary>Как происходит оплата?<span class="faq-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-answer">
+              <p>До уборки согласуем цену. По окончании вы принимаете работу и оплачиваете полную сумму удобным согласованным способом.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Подвал. Контакты, график и мессенджеры можно заменить в разметке вместе с контактами выше. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand" href="#top" aria-label="Safe Clean — в начало страницы">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+          <span><span class="brand-name">Safe Clean<span>.</span></span><span class="brand-caption">Бережная химчистка и клининг</span></span>
+        </a>
+        <div class="footer-contact"><a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        <p>Москва · ежедневно 08:00–22:00</p></div>
+        <nav class="footer-messengers" aria-label="Мессенджеры"><a href="https://telegram.org/" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://max.ru/" target="_blank" rel="noopener noreferrer">Max</a></nav>
+      </div>
+      <div class="footer-meta">Демо-версия сайта</div>
+    </div>
+  </footer>
+</body>
+</html>
