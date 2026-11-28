@@ -392,9 +392,10 @@
               <label class="field">Зона выезда<select name="zone" required></select></label>
               <label class="field">Адрес выезда<input name="address" maxlength="250" autocomplete="street-address" placeholder="Улица, дом, квартира или подъезд" required></label>
             </div>
-            <fieldset class="area-field">
+            <fieldset class="area-field booking-date-picker">
               <legend>Дата и интервал приезда · время Москвы</legend>
-              <label class="field booking-date-field">Дата приезда<input type="date" id="booking-date" required></label>
+              <label class="field booking-date-field">Дата приезда<input type="date" id="booking-date" aria-describedby="booking-time-status" required></label>
+              <p class="booking-time-status" id="booking-time-status" role="status">Загружаем свободное время...</p>
               <div class="booking-chips" id="booking-times"></div>
             </fieldset>
             <div class="form-columns">

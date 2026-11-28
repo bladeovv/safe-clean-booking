@@ -11,9 +11,25 @@ const onlineQuote = document.querySelector("#online-quote");
 const onlineConfirm = document.querySelector("#online-confirmation");
 const onlineIntro = document.querySelector("#booking-intro");
 const dateInput = document.querySelector("#booking-date");
+const timeStatus = document.querySelector("#booking-time-status");
+const loadingTimes = "Загружаем свободное время...";
 const moscowDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Moscow", dateStyle: "short" });
 dateInput.min = dateInput.value = moscowDate.format(new Date());
-dateInput.addEventListener("change", () => showAvailability());
+// Нативное поле отдаёт ISO-дату. Для локализованного ввода принимаем день, месяц и год.
+function selectedBookingDay() {
+  const value = dateInput.value.trim();
+  const local = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(value);
+  const day = local ? [local[3], local[2].padStart(2, "0"), local[1].padStart(2, "0")].join("-") : value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < dateInput.min) return "";
+  const parsed = new Date(day + "T12:00:00Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === day ? day : "";
+}
+
+// Календарь может сообщить о выборе до или после закрытия, иногда двумя событиями подряд.
+function refreshSelectedDate() {
+  if (selectedBookingDay() !== shownDate) showAvailability();
+}
+for (const event of ["input", "change", "blur"]) dateInput.addEventListener(event, refreshSelectedDate);
 const timeList = document.querySelector("#booking-times");
 const onlineSubmit = onlineForm.querySelector('[type="submit"]');
 const bookingDayFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
@@ -81,18 +97,25 @@ function renderBookingSummary() {
   if (onlineCustom) addDetail(onlineQuote, "Своя услуга · отдельно", onlineCustom);
 }
 
-async function bookingApi(path, { method = "GET", data, signal = AbortSignal.timeout(10000) } = {}) {
-  const response = await fetch(path, {
-    method, signal, headers: data ? { "Content-Type": "application/json" } : undefined,
-    body: data ? JSON.stringify(data) : undefined,
-  });
-  const contentType = response.headers.get("content-type");
-  if (!contentType?.includes("application/json")) {
-    throw new Error(`HTTP ${response.status}: ожидался JSON, получен ${contentType || "ответ без Content-Type"}`);
+async function bookingApi(path, { method = "GET", data, controller = new AbortController(), timeout = 10000 } = {}) {
+  // Обычный AbortController работает и в браузерах без AbortSignal.any/timeout.
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(path, {
+      method, signal: controller.signal, cache: "no-store",
+      headers: data ? { "Content-Type": "application/json" } : undefined,
+      body: data ? JSON.stringify(data) : undefined,
+    });
+    const contentType = response.headers.get("content-type");
+    if (!contentType?.includes("application/json")) {
+      throw new Error(`HTTP ${response.status}: ожидался JSON, получен ${contentType || "ответ без Content-Type"}`);
+    }
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(new Error(result?.error || "Ошибка запроса"), { status: response.status });
+    return result;
+  } finally {
+    clearTimeout(timer);
   }
-  const result = await response.json();
-  if (!response.ok) throw Object.assign(new Error(result?.error || "Ошибка запроса"), { status: response.status });
-  return result;
 }
 
 /* Если ответ потерялся, повторяем тот же запрос. Сервер вернёт уже сохранённую заявку. */
@@ -114,6 +137,15 @@ async function submitBooking(draft) {
   }
 }
 
+function bookingRequestId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  // При доступе по HTTP в локальной сети randomUUID может быть недоступен.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+}
 function syncOnlineVolume(value) {
   const service = CONFIG.services[onlineService.value];
   onlineQuantity.max = service.max;
@@ -139,31 +171,30 @@ function offerManualBooking(message) {
   manualRequest = true;
   refreshBookingButton();
   onlineSubmit.textContent = "Оставить заявку на подбор времени";
-  onlineStatus.textContent = message;
+  timeStatus.textContent = message;
 }
 
 /* Для выбранной даты сервер возвращает только свободные часы. */
-function renderBookingDays(days, previousSlot) {
-  const day = days.find((item) => item.day === dateInput.value);
-  shownDate = dateInput.value;
+function renderBookingDays(day, previousSlot) {
+  shownDate = day.day;
   selectedSlot = shownArrival = undefined;
   timeList.replaceChildren();
-  if (onlineCustom || !day?.slots.length) {
+  if (onlineCustom || !day.slots.length) {
     offerManualBooking(onlineCustom
       ? "Для своей услуги сначала согласуем стоимость и длительность."
-      : `На ${dayLabel(dateInput.value)} свободных окон пока нет. Выберите другую дату или оставьте заявку на подбор времени.`);
+      : "На эту дату свободных окон нет. Выберите другую дату или оставьте заявку на подбор времени.");
   } else {
     manualRequest = false;
     onlineSubmit.textContent = "Подтвердить запись";
     onlineSubmit.disabled = true;
-    onlineStatus.textContent = "Выберите время приезда.";
+    timeStatus.textContent = "Выберите время приезда.";
     for (const slot of day.slots) {
       const option = bookingChoice("arrivalSlot", slot.label, slot.id, false);
       option.field.addEventListener("change", () => {
         selectedSlot = slot.id;
         shownArrival = slot.label;
         refreshBookingButton();
-        onlineStatus.textContent = dayLabel(day.day) + " · " + slot.label;
+        timeStatus.textContent = "Выбрано время " + slot.label + " по Москве.";
         renderBookingSummary();
       });
       timeList.append(option.wrapper);
@@ -180,38 +211,41 @@ function renderBookingDays(days, previousSlot) {
 async function showAvailability({ background = false } = {}) {
   if (background && (availabilityRequest || submitting || pendingBooking || onlineForm.hidden || document.hidden)) return;
   availabilityRequest?.abort();
+  availabilityRequest = undefined;
   dateInput.min = moscowDate.format(new Date());
+  const day = selectedBookingDay();
   if (!background) {
     calendarSnapshot = undefined;
     timeList.replaceChildren();
+    onlineStatus.textContent = "";
     displayedTotal = undefined;
     onlineSubmit.disabled = true;
     onlineSubmit.textContent = "Подтвердить запись";
     manualRequest = false;
     selectedSlot = null;
-    shownDate = dateInput.value;
+    shownDate = day;
     shownArrival = shownDuration = undefined;
     renderBookingSummary();
   }
-  if (!dateInput.validity.valid) {
-    onlineStatus.textContent = "Выберите сегодняшнюю или будущую дату.";
+  if (!day) {
+    timeStatus.textContent = "Выберите сегодняшнюю или будущую дату.";
     return;
   }
   if (!onlineQuantity.validity.valid) {
-    if (!background) onlineStatus.textContent = "Введите допустимый объём работ.";
+    if (!background) timeStatus.textContent = "Введите допустимый объём работ.";
     return;
   }
   const controller = new AbortController();
   availabilityRequest = controller;
   const selection = bookingSelection();
-  const query = new URLSearchParams({ day: dateInput.value, service: selection.service, quantity: selection.quantity, zone: selection.zone });
+  const query = new URLSearchParams({ day, service: selection.service, quantity: selection.quantity, zone: selection.zone });
   selection.extras.forEach((extra) => query.append("extra", extra));
-  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
-  if (!background) onlineStatus.textContent = "Проверяем расписание…";
+  if (!background || !calendarSnapshot) timeStatus.textContent = loadingTimes;
   try {
-    const { estimate, days } = await bookingApi("/api/availability?" + query, { signal });
-    if (controller.signal.aborted || (background && (submitting || pendingBooking || onlineForm.hidden))) return;
-    if (!Number.isFinite(estimate?.total) || !Number.isFinite(estimate?.duration) || !Array.isArray(days)) {
+    const { estimate, days } = await bookingApi("/api/availability?" + query, { controller, timeout: 8000 });
+    if (availabilityRequest !== controller || day !== selectedBookingDay() || (background && (submitting || pendingBooking || onlineForm.hidden))) return;
+    const schedule = Array.isArray(days) && days.find((item) => item.day === day);
+    if (!Number.isFinite(estimate?.total) || !Number.isFinite(estimate?.duration) || !Array.isArray(schedule?.slots)) {
       throw new Error("Ответ сервера не содержит расчёт и календарь.");
     }
     const snapshot = JSON.stringify([estimate, days]);
@@ -220,9 +254,9 @@ async function showAvailability({ background = false } = {}) {
     displayedTotal = estimate.total;
     shownDuration = estimate.duration;
     // Пользователь мог переключить день, пока шёл фоновый запрос.
-    renderBookingDays(days, background ? selectedSlot : undefined);
+    renderBookingDays(schedule, background ? selectedSlot : undefined);
   } catch (error) {
-    if (controller.signal.aborted || (background && (submitting || pendingBooking || onlineForm.hidden))) return;
+    if (availabilityRequest !== controller || day !== selectedBookingDay() || (background && (submitting || pendingBooking || onlineForm.hidden))) return;
     console.warn(`[Safe Clean] GET /api/availability: ${error.status ?? error.name}: ${error.message}`);
     if (background && calendarSnapshot) return;
     timeList.replaceChildren();
@@ -366,7 +400,7 @@ onlineForm.addEventListener("submit", async (event) => {
     const inputs = new FormData(onlineForm);
     const selection = bookingSelection();
     pendingBooking = {
-      ...selection, requestId: crypto.randomUUID(), slotId: selectedSlot,
+      ...selection, requestId: bookingRequestId(), slotId: selectedSlot,
       expectedTotal: displayedTotal ?? bookingTotal(selection),
       mode: manualRequest ? "manual" : "booking", custom: onlineCustom,
       preferredDay: manualRequest ? shownDate : undefined,
@@ -420,9 +454,7 @@ onlineForm.addEventListener("submit", async (event) => {
     const message = pendingBooking
       ? "Сервер пока не подтвердил получение. Данные формы сохранены. Попробуйте отправить ещё раз."
       : error.message;
-    onlineStatus.textContent = error.status === 409 && manualRequest
-      ? message + " " + onlineStatus.textContent
-      : message;
+    onlineStatus.textContent = message;
 
   } finally {
     if (!pendingBooking) {

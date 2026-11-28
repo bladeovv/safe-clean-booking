@@ -30,7 +30,10 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-window.matchMedia("(max-width: 61rem)").addEventListener("change", () => setMenuOpen(false));
+const menuBreakpoint = window.matchMedia("(max-width: 61rem)");
+const closeMenuAtBreakpoint = () => setMenuOpen(false);
+if (menuBreakpoint.addEventListener) menuBreakpoint.addEventListener("change", closeMenuAtBreakpoint);
+else menuBreakpoint.addListener(closeMenuAtBreakpoint);
 
 /* Калькулятор. Все значения для списка, разбивки и суммы берутся из CONFIG. */
 const calculator = document.querySelector("#calculator-form");
